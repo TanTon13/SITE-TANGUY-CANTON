@@ -14,7 +14,7 @@ const { projets, variante = 'mosaique' } = Astro.props;
       : { type: 'button', 'data-titre': p.titre, 'data-sous-titre': p.sousTitre, 'data-description': p.description ?? '', 'data-image': p.couverture, 'aria-haspopup': 'dialog' };
     const images = p.type === 'photo' ? [p.couverture, ...(p.photos ?? [])] : [p.couverture];
     return (
-      <Tag class:list={['projet', p.type, { kb: p.type === 'video' && !p.video }]} {...attrs}>
+      <Tag class:list={['projet', p.type, { kb: p.type === 'video' && !p.video }]} data-categorie={p.categorie} {...attrs}>
         <div class="media">
           {images.map((src, i) => (
             <img class:list={['lay', { on: i === 0 }]} src={src} alt="" loading="lazy" decoding="async" />
@@ -48,6 +48,9 @@ const { projets, variante = 'mosaique' } = Astro.props;
   .media { position: relative; overflow: hidden; background: #111; }
   .lay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s, transform .6s; }
   .lay.on { opacity: 1; }
+  .projet.masque { display: none; }
+  .projet.apparait { animation: apparait .45s ease both; }
+  @keyframes apparait { from { opacity: 0; transform: translateY(10px); } }
   .vid { opacity: 0; }
   .projet.playing .vid { opacity: 1; }
   @keyframes kb { from { transform: scale(1.05) translateX(0); } to { transform: scale(1.18) translateX(-4%); } }
@@ -70,7 +73,16 @@ const { projets, variante = 'mosaique' } = Astro.props;
   .cartes .projet:hover .lay.on { transform: scale(1.04); }
   .legende { margin: 14px 0 0; font: 500 17px var(--title); }
   .legende span { color: var(--mute); font-weight: 400; }
-  @media (max-width: 760px) { .cartes { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .cartes { grid-template-columns: 1fr; gap: 22px; margin-top: 24px; } .cartes .media { aspect-ratio: 4 / 3; } }
+  @media (max-width: 640px) {
+    .legende { font-size: 14px; margin-top: 10px; }
+    .mosaique { gap: 8px; }
+    .mosaique .media { border-radius: 12px; }
+    .cap { padding: 12px; }
+    .cap h3 { font-size: 15px; }
+    .cap span { font-size: 11px; margin-top: 4px; }
+    .bd h3 { font-size: 22px; }
+  }
 
   @media (prefers-reduced-motion: reduce) { .lay { transition: none; } .kb:hover .lay.on { animation: none; } }
 

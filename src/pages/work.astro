@@ -4,9 +4,11 @@ import Projets from '../components/Projets.astro';
 import { projets } from '../data/projets';
 import EnTete from '../components/EnTete.astro';
 import { site } from '../data/site';
+import Crete from '../components/Crete.astro';
 ---
 <Base title="Work" description="Projets photo et vidéo de Tanguy Canton : événements sportifs, marques, athlètes, clips.">
   <EnTete image={site.entetes.work} titre="Projets réalisés" />
+  <Crete />
   <div class="sep"></div>
   <Projets projets={projets} />
 </Base>

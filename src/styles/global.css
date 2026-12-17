@@ -45,3 +45,12 @@ p { margin: 0 0 1em; }
 .cta { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
 .btn[disabled] { opacity: .6; cursor: wait; }
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; }
+
+/* ── Téléphone : tout un peu plus petit et plus fin ── */
+@media (max-width: 640px) {
+  :root { --radius: 18px; --pad: 18px; }
+  body { font-size: 14.5px; line-height: 1.65; }
+  h2 { font-size: 24px; }
+  .band { padding: 56px var(--pad); }
+  .btn { min-height: 44px; padding: 10px 22px; font-size: 14px; }
+}

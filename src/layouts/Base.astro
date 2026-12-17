@@ -9,8 +9,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 
-interface Props { title?: string; description?: string; home?: boolean }
-const { title, description = site.description, home = true } = Astro.props;
+interface Props { title?: string; description?: string }
+const { title, description = site.description } = Astro.props;
 const fullTitle = title ? `${title} · ${site.nom}` : `${site.nom} · ${site.metier}`;
 const ogImage = new URL(site.photosAccueil[0], Astro.site).href;
 ---
@@ -31,7 +31,7 @@ const ogImage = new URL(site.photosAccueil[0], Astro.site).href;
     <meta property="og:locale" content="fr_FR" />
   </head>
   <body>
-    <Header home={home} />
+    <Header />
     <main><slot /></main>
     <Footer />
   </body>

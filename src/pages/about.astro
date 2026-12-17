@@ -4,8 +4,8 @@ import { etapes } from '../data/parcours';
 import EnTete from '../components/EnTete.astro';
 import { site } from '../data/site';
 import Coureur from '../components/Coureur.astro';
-// Titre de l'en-tête : le mot entre <mark> est mis en valeur
-const titre = 'J’allie <mark>passion</mark> et travail';
+// Titre de l'en-tête : le mot entre <strong> est en gras, le reste plus fin
+const titre = 'J’allie <strong>passion</strong> et travail';
 ---
 <Base title="About" description="Le parcours de Tanguy Canton, photographe et vidéaste sport & outdoor.">
   <EnTete image={site.entetes.about} titre={titre} />
@@ -59,6 +59,14 @@ const titre = 'J’allie <mark>passion</mark> et travail';
     .step .tx, .step:nth-child(odd) .tx { grid-column: 2; grid-row: 2; text-align: left; margin-top: 16px; }
   }
   .haut { padding: clamp(8px, 2vw, 24px) var(--pad) 0; }
+  @media (max-width: 640px) {
+    .tx h2 { font-size: 20px; }
+    .tx p { font-size: 14px; }
+    .cp { font-size: 11px; }
+    .step { margin-bottom: 44px; }
+    .ph { border-radius: 14px; }
+    .dot { width: 16px; height: 16px; border-width: 3px; }
+  }
   .fin { text-align: center; margin-top: 40px; }
 </style>
 

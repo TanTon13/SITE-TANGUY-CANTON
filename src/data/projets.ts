@@ -8,6 +8,7 @@
 //   titre        : nom du projet
 //   sousTitre    : client ou type (ex. 'SNCF Voyageurs', 'Reportage photo')
 //   type         : 'photo' ou 'video'
+//   categorie    : 'Événements', 'Marques' ou 'Athlètes' (filtres de la page Work)
 //   couverture   : image affichée dans la mosaïque
 //   photos       : (projet photo) autres images qui défilent au survol
 //   video        : (projet vidéo) court extrait .mp4 sans son, joué en boucle au survol
@@ -16,10 +17,15 @@
 //                  au lieu de la fenêtre. Ex. { url: 'https://...', reseau: 'Instagram' }
 // ─────────────────────────────────────────────────────────────
 
+// Les catégories = les sommets de la ligne de crête sur la page Work
+export const categories = ['Événements', 'Marques', 'Athlètes'] as const;
+export type Categorie = (typeof categories)[number];
+
 export type Projet = {
   titre: string;
   sousTitre: string;
   type: 'photo' | 'video';
+  categorie: Categorie;
   couverture: string;
   photos?: string[];
   video?: string;
@@ -34,6 +40,7 @@ export const projets: Projet[] = [
     titre: 'Tour de France',
     sousTitre: 'Reportage photo',
     type: 'photo',
+    categorie: 'Événements',
     couverture: '/images/tdf-paris.webp',
     photos: ['/images/tdf-coureur.webp', '/images/file.webp'],
     description: aCompleter,
@@ -42,6 +49,7 @@ export const projets: Projet[] = [
     titre: 'Technicentre Est Européen',
     sousTitre: 'SNCF Voyageurs',
     type: 'video',
+    categorie: 'Marques',
     couverture: '/images/atelier.webp',
     lien: {
       url: 'https://www.linkedin.com/posts/technicentre-est-europ%C3%A9en_tee-technicentre-maintenance-activity-7370925487604387840-sHZ-',
@@ -52,6 +60,7 @@ export const projets: Projet[] = [
     titre: 'VTT de descente',
     sousTitre: 'Couverture photo',
     type: 'photo',
+    categorie: 'Athlètes',
     couverture: '/images/vtt.webp',
     photos: ['/images/fete.webp', '/images/supporter.webp'],
     description: aCompleter,
@@ -60,6 +69,7 @@ export const projets: Projet[] = [
     titre: 'After movie',
     sousTitre: 'Overbound',
     type: 'video',
+    categorie: 'Événements',
     couverture: '/images/fete.webp',
     lien: { url: 'https://www.instagram.com/p/Dd06aiwNCR8/', reseau: 'Instagram' },
   },
@@ -67,6 +77,7 @@ export const projets: Projet[] = [
     titre: 'Ambiance course',
     sousTitre: 'Contenus réseaux sociaux',
     type: 'photo',
+    categorie: 'Événements',
     couverture: '/images/fete.webp',
     photos: ['/images/supporter.webp', '/images/tdf-paris.webp'],
     description: aCompleter,
@@ -75,6 +86,7 @@ export const projets: Projet[] = [
     titre: 'Amor',
     sousTitre: 'Casa Mano · clip',
     type: 'video',
+    categorie: 'Marques',
     couverture: '/images/file.webp',
     lien: { url: 'https://www.youtube.com/watch?v=Uqkzg2FofzM', reseau: 'YouTube' },
   },
@@ -82,6 +94,7 @@ export const projets: Projet[] = [
     titre: 'Paddock',
     sousTitre: 'Image de marque',
     type: 'photo',
+    categorie: 'Marques',
     couverture: '/images/atelier.webp',
     photos: ['/images/vtt.webp', '/images/fete.webp'],
     description: aCompleter,
@@ -90,6 +103,7 @@ export const projets: Projet[] = [
     titre: 'Prévention',
     sousTitre: 'SNCF Voyageurs',
     type: 'video',
+    categorie: 'Marques',
     couverture: '/images/atelier.webp',
     description: 'Film de prévention réalisé pour le Technicentre Est Européen.',
   },
@@ -97,6 +111,7 @@ export const projets: Projet[] = [
     titre: 'Vitesse',
     sousTitre: 'Série photo',
     type: 'photo',
+    categorie: 'Athlètes',
     couverture: '/images/file.webp',
     photos: ['/images/tdf-coureur.webp', '/images/tdf-paris.webp'],
     description: aCompleter,
@@ -105,6 +120,7 @@ export const projets: Projet[] = [
     titre: 'Make It Shine',
     sousTitre: 'Clip rock',
     type: 'video',
+    categorie: 'Marques',
     couverture: '/images/supporter.webp',
     description: aCompleter,
   },
@@ -112,6 +128,7 @@ export const projets: Projet[] = [
     titre: 'Les supporters',
     sousTitre: 'Reportage photo',
     type: 'photo',
+    categorie: 'Événements',
     couverture: '/images/supporter.webp',
     photos: ['/images/fete.webp', '/images/vtt.webp'],
     description: aCompleter,
@@ -120,6 +137,7 @@ export const projets: Projet[] = [
     titre: 'Les coureurs',
     sousTitre: 'Reportage photo',
     type: 'photo',
+    categorie: 'Athlètes',
     couverture: '/images/tdf-coureur.webp',
     photos: ['/images/file.webp', '/images/tdf-paris.webp'],
     description: aCompleter,
