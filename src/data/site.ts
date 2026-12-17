@@ -2,6 +2,9 @@
 // Infos générales du site. Modifie le texte entre les guillemets.
 // ─────────────────────────────────────────────────────────────
 export const site = {
+  // true = site caché des moteurs de recherche (Google…). Passe à false le jour du lancement.
+  cache: true,
+
   nom: 'Tanguy Canton',
   metier: 'photographe - vidéaste - réalisateur',
   description:
