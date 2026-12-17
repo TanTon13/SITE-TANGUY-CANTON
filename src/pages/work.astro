@@ -2,13 +2,15 @@
 import Base from '../layouts/Base.astro';
 import Projets from '../components/Projets.astro';
 import { projets } from '../data/projets';
+import EnTete from '../components/EnTete.astro';
+import { site } from '../data/site';
 ---
 <Base title="Work" description="Projets photo et vidéo de Tanguy Canton : événements sportifs, marques, athlètes, clips.">
-  <section class="band head"><div class="wrap"><h1>Mes réalisations</h1></div></section>
+  <EnTete image={site.entetes.work} titre="Mes réalisations" sousTitre="Événements, marques, athlètes" />
+  <div class="sep"></div>
   <Projets projets={projets} />
 </Base>
 
 <style>
-  .head { padding-bottom: 48px; }
-  h1 { font-size: clamp(30px, 3.6vw, 48px); font-weight: 800; }
+  .sep { height: clamp(24px, 4vw, 48px); }
 </style>

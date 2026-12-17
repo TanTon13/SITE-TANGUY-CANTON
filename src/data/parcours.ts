@@ -35,4 +35,3 @@ export const etapes = [
   },
 ];
 
-export const imageBandeau = '/images/vtt.webp';

@@ -19,6 +19,14 @@ export const site = {
   videoAccueil: '',
   photosAccueil: ['/images/tdf-paris.webp', '/images/vtt.webp', '/images/fete.webp', '/images/tdf-coureur.webp'],
 
+  // Images en en-tête des pages (titre par-dessus)
+  entetes: {
+    about: '/images/vtt.webp',
+    work: '/images/tdf-paris.webp',
+    services: '/images/supporter.webp',
+    contact: '/images/fete.webp',
+  },
+
   // Photo de toi sur l'accueil (à remplacer par un portrait)
   portrait: '/images/supporter.webp',
   noteIntention: [

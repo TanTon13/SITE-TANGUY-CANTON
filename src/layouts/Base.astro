@@ -10,7 +10,7 @@ import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 
 interface Props { title?: string; description?: string; home?: boolean }
-const { title, description = site.description, home = false } = Astro.props;
+const { title, description = site.description, home = true } = Astro.props;
 const fullTitle = title ? `${title} · ${site.nom}` : `${site.nom} · ${site.metier}`;
 const ogImage = new URL(site.photosAccueil[0], Astro.site).href;
 ---

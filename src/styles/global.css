@@ -1,12 +1,13 @@
 /* Couleurs de Tanguy : 70 % clair/noir, 20 % bleus, 10 % sable */
 :root {
-  --bg: #F7F7F5;
-  --ink: #111111;
+  --bg: #263B47;        /* fond bleu foncé */
+  --ink: #F7F7F5;       /* texte blanc cassé */
   --blue: #263B47;
+  --deep: #1A2A33;      /* bleu plus profond pour les blocs */
   --slate: #6F8797;
   --sand: #D8D0C3;
-  --mute: #55595c;
-  --line: #e2e0db;
+  --mute: #B4C0C8;
+  --line: rgba(247, 247, 245, .22);
   --pad: max(5vw, 16px);
   --radius: 28px;
   --title: 'Archivo', system-ui, sans-serif;
@@ -28,9 +29,9 @@ p { margin: 0 0 1em; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 52px; padding: 14px 32px; border-radius: 999px;
-  background: var(--blue); color: #F7F7F5; font: 500 16px var(--title);
-  text-decoration: none; border: 0; cursor: pointer; transition: background .2s;
+  background: var(--sand); color: #111; font: 500 16px var(--title);
+  text-decoration: none; border: 0; cursor: pointer; transition: background .2s, transform .2s;
 }
-.btn:hover { background: var(--slate); }
+.btn:hover { background: #F7F7F5; }
 .btn[disabled] { opacity: .6; cursor: wait; }
-a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--slate); outline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; }

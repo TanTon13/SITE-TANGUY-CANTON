@@ -1,6 +1,7 @@
 ---
 import { site } from '../data/site';
 interface Props { home?: boolean }
+// home = en-tête image sous le menu (menu transparent en haut de page)
 const { home = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '');
 const liens = [
