@@ -40,12 +40,14 @@ const liens = [
   nav span { padding: 10px 0; opacity: .35; }
   .ct-link { justify-self: end; font-size: 15px; padding: 10px 0; }
   @media (max-width: 640px) {
-    header { grid-template-columns: 1fr auto; gap: 4px 12px; padding: 10px var(--pad) 6px; }
-    .logo { font-size: 16px; }
-    nav { grid-column: 1 / -1; order: 3; justify-content: center; font-size: 13px; }
+    /* Téléphone : logo centré en haut, menu centré dessous */
+    header { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 4px; padding: 16px var(--pad) 12px; }
+    .logo { flex-basis: 100%; text-align: center; font-size: 17px; margin-bottom: 4px; }
+    nav { font-size: 13px; }
     nav a { padding: 6px 6px; }
     nav span { padding: 6px 0; }
-    .ct-link { font-size: 13px; padding: 6px 0; }
+    .ct-link { font-size: 13px; padding: 6px 6px; }
+    .ct-link::before { content: '-'; padding-right: 10px; color: rgba(17, 17, 17, .35); }
   }
 </style>
 
