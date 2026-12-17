@@ -14,10 +14,10 @@ const { image, titre, sousTitre } = Astro.props;
 </section>
 
 <style>
-  .entete { position: relative; min-height: min(72vh, 680px); display: grid; place-items: end start; color: #F7F7F5; overflow: hidden; background: var(--deep); }
+  .entete { position: relative; min-height: min(72vh, 680px); display: grid; place-items: center; text-align: center; color: #fff; overflow: hidden; background: var(--deep); }
   img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .voile { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,17,17,.45) 0%, rgba(17,17,17,.15) 40%, color-mix(in srgb, var(--bg) 92%, transparent) 100%); }
-  .in { position: relative; width: 100%; max-width: 1240px; margin: 0 auto; padding: 160px var(--pad) clamp(40px, 6vw, 80px); }
-  h1 { font-size: clamp(44px, 7vw, 104px); font-weight: 800; text-transform: uppercase; letter-spacing: -0.045em; max-width: 16ch; }
-  p { margin: 16px 0 0; font: italic 500 clamp(16px, 1.6vw, 20px) var(--title); opacity: .9; }
+  .voile { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.3) 50%, color-mix(in srgb, var(--bg) 85%, transparent) 100%); }
+  .in { position: relative; width: 100%; max-width: 1240px; margin: 0 auto; padding: 120px var(--pad) 72px; }
+  h1 { font-size: clamp(32px, 4.4vw, 60px); font-weight: 800; text-transform: uppercase; letter-spacing: -0.04em; color: #fff; text-shadow: 0 2px 24px rgba(0,0,0,.35); }
+  p { margin: 14px 0 0; font: italic 500 clamp(15px, 1.4vw, 19px) var(--title); color: #fff; opacity: .92; }
 </style>

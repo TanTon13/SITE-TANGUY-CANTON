@@ -1,9 +1,9 @@
 /* Couleurs de Tanguy : 70 % clair/noir, 20 % bleus, 10 % sable */
 :root {
-  --bg: #263B47;        /* fond bleu foncé */
+  --bg: #111C23;        /* fond bleu très foncé, profond */
   --ink: #F7F7F5;       /* texte blanc cassé */
   --blue: #263B47;
-  --deep: #1A2A33;      /* bleu plus profond pour les blocs */
+  --deep: #0A1217;      /* bleu presque noir pour les blocs */
   --slate: #6F8797;
   --sand: #D8D0C3;
   --mute: #B4C0C8;
@@ -17,7 +17,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 var(--text); overflow-x: clip; }
 /* Fond : lignes de niveau de carte, très légères (motif généré par scripts/topo.mjs) */
-body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url(/topo.svg) center / 1200px repeat; opacity: .07; }
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url(/topo.svg) center / 1200px repeat; opacity: .06; }
 
 /* Fondu léger entre les pages (navigateurs récents, sans effet ailleurs) */
 @view-transition { navigation: auto; }
