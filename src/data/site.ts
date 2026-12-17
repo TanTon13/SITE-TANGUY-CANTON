@@ -14,18 +14,26 @@ export const site = {
   instagram: 'https://www.instagram.com/tanguy.photo/',
   linkedin: 'https://www.linkedin.com/in/tanguy-canton/',
 
-  // Vidéo de fond de l'accueil : dépose ton fichier dans public/videos/
-  // puis écris son nom ici, par ex. '/videos/showreel.mp4'.
-  // Laisse '' pour afficher le diaporama de photos ci-dessous.
-  videoAccueil: '',
-  photosAccueil: ['/images/tdf-paris.webp', '/images/vtt.webp', '/images/fete.webp', '/images/tdf-coureur.webp'],
+  // Vidéo de fond de l'accueil (sans son), dans public/videos/.
+  // videoAccueilMobile : version plus légère chargée sur les petits écrans.
+  // posterAccueil : image affichée pendant le chargement de la vidéo.
+  // Laisse videoAccueil à '' pour afficher le diaporama de photos ci-dessous.
+  videoAccueil: '/videos/fond-accueil-1080.mp4',
+  videoAccueilMobile: '/videos/fond-accueil-720.mp4',
+  posterAccueil: '/videos/fond-accueil-poster.jpg',
+  photosAccueil: [
+    '/images/projets/tour-de-france/25.jpg',
+    '/images/projets/coupe-du-monde-vtt-les-gets/19.jpg',
+    '/images/projets/overbound/20.jpg',
+    '/images/projets/equipement-montagne/05.jpg',
+  ],
 
   // Images en en-tête des pages (titre par-dessus)
   entetes: {
-    about: '/images/vtt.webp',
-    work: '/images/tdf-paris.webp',
-    services: '/images/supporter.webp',
-    contact: '/images/fete.webp',
+    about: '/images/projets/shooting-athlete/02.jpg',
+    work: '/images/projets/tour-de-france/25.jpg',
+    services: '/images/projets/coupe-du-monde-vtt-les-gets/19.jpg',
+    contact: '/images/projets/equipement-montagne/05.jpg',
   },
 
   // Photo de toi sur l'accueil (à remplacer par un portrait)

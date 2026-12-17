@@ -13,8 +13,13 @@
 //   photos       : (projet photo) autres images qui défilent au survol
 //   video        : (projet vidéo) court extrait .mp4 sans son, joué en boucle au survol
 //   description  : texte affiché dans la fenêtre quand on clique
-//   lien         : si rempli, le clic ouvre ce lien (Instagram, LinkedIn, YouTube...)
-//                  au lieu de la fenêtre. Ex. { url: 'https://...', reseau: 'Instagram' }
+//   galerie      : (projet photo) toutes les photos affichées dans la fenêtre du projet
+//   extraits     : courts passages vidéo .mp4 (sans son) affichés dans la fenêtre du projet
+//   lien         : lien vers le projet final en ligne (YouTube, Instagram, LinkedIn...).
+//                  Affiché comme bouton dans la fenêtre. Ex. { url: 'https://...', reseau: 'YouTube' }
+//
+// Photos : public/images/projets/<dossier>/01.jpg (2000 px) et .../mini/01.jpg (800 px).
+// Raccourcis : mini('dossier', 3) = petite image, serie('dossier', 40) = les 40 grandes images.
 // ─────────────────────────────────────────────────────────────
 
 // Les catégories = les sommets de la ligne de crête sur la page Work
@@ -29,20 +34,29 @@ export type Projet = {
   couverture: string;
   photos?: string[];
   video?: string;
+  galerie?: string[];
+  extraits?: string[];
   description?: string;
   lien?: { url: string; reseau: string };
 };
+
+const n2 = (n: number) => String(n).padStart(2, '0');
+const mini = (dossier: string, n: number) => `/images/projets/${dossier}/mini/${n2(n)}.jpg`;
+const minis = (dossier: string, ...ns: number[]) => ns.map((n) => mini(dossier, n));
+const serie = (dossier: string, total: number) =>
+  Array.from({ length: total }, (_, i) => `/images/projets/${dossier}/${n2(i + 1)}.jpg`);
 
 const aCompleter = 'Description du projet : contexte, ce que tu as réalisé, pour qui.';
 
 export const projets: Projet[] = [
   {
     titre: 'Tour de France',
-    sousTitre: 'Reportage photo',
+    sousTitre: 'Reportage photo · Paris',
     type: 'photo',
     categorie: 'Événements',
-    couverture: '/images/tdf-paris.webp',
-    photos: ['/images/tdf-coureur.webp', '/images/file.webp'],
+    couverture: mini('tour-de-france', 21),
+    photos: minis('tour-de-france', 19, 37, 5),
+    galerie: serie('tour-de-france', 40),
     description: aCompleter,
   },
   {
@@ -57,12 +71,13 @@ export const projets: Projet[] = [
     },
   },
   {
-    titre: 'VTT de descente',
-    sousTitre: 'Couverture photo',
+    titre: 'Coupe du monde VTT',
+    sousTitre: 'UCI World Cup MTB · Les Gets',
     type: 'photo',
-    categorie: 'Athlètes',
-    couverture: '/images/vtt.webp',
-    photos: ['/images/fete.webp', '/images/supporter.webp'],
+    categorie: 'Événements',
+    couverture: mini('coupe-du-monde-vtt-les-gets', 3),
+    photos: minis('coupe-du-monde-vtt-les-gets', 6, 20, 13),
+    galerie: serie('coupe-du-monde-vtt-les-gets', 27),
     description: aCompleter,
   },
   {
@@ -70,16 +85,17 @@ export const projets: Projet[] = [
     sousTitre: 'Overbound',
     type: 'video',
     categorie: 'Événements',
-    couverture: '/images/fete.webp',
+    couverture: mini('overbound', 18),
     lien: { url: 'https://www.instagram.com/p/Dd06aiwNCR8/', reseau: 'Instagram' },
   },
   {
-    titre: 'Ambiance course',
-    sousTitre: 'Contenus réseaux sociaux',
+    titre: 'Les coureurs',
+    sousTitre: 'Overbound · reportage photo',
     type: 'photo',
     categorie: 'Événements',
-    couverture: '/images/fete.webp',
-    photos: ['/images/supporter.webp', '/images/tdf-paris.webp'],
+    couverture: mini('overbound', 27),
+    photos: minis('overbound', 26, 12, 58),
+    galerie: serie('overbound', 60),
     description: aCompleter,
   },
   {
@@ -91,12 +107,13 @@ export const projets: Projet[] = [
     lien: { url: 'https://www.youtube.com/watch?v=Uqkzg2FofzM', reseau: 'YouTube' },
   },
   {
-    titre: 'Paddock',
-    sousTitre: 'Image de marque',
+    titre: '10K de la Tour Eiffel',
+    sousTitre: 'SportPXL',
     type: 'photo',
-    categorie: 'Marques',
-    couverture: '/images/atelier.webp',
-    photos: ['/images/vtt.webp', '/images/fete.webp'],
+    categorie: 'Événements',
+    couverture: mini('10k-tour-eiffel', 8),
+    photos: minis('10k-tour-eiffel', 3, 6, 12),
+    galerie: serie('10k-tour-eiffel', 13),
     description: aCompleter,
   },
   {
@@ -108,12 +125,13 @@ export const projets: Projet[] = [
     description: 'Film de prévention réalisé pour le Technicentre Est Européen.',
   },
   {
-    titre: 'Vitesse',
-    sousTitre: 'Série photo',
+    titre: 'Shooting athlète',
+    sousTitre: 'Trail · golden hour',
     type: 'photo',
     categorie: 'Athlètes',
-    couverture: '/images/file.webp',
-    photos: ['/images/tdf-coureur.webp', '/images/tdf-paris.webp'],
+    couverture: mini('shooting-athlete', 3),
+    photos: minis('shooting-athlete', 7, 10, 1),
+    galerie: serie('shooting-athlete', 13),
     description: aCompleter,
   },
   {
@@ -125,21 +143,43 @@ export const projets: Projet[] = [
     description: aCompleter,
   },
   {
-    titre: 'Les supporters',
-    sousTitre: 'Reportage photo',
+    titre: 'Urban Trail de Lyon',
+    sousTitre: 'Photos participants',
     type: 'photo',
     categorie: 'Événements',
-    couverture: '/images/supporter.webp',
-    photos: ['/images/fete.webp', '/images/vtt.webp'],
+    couverture: mini('urban-trail-lyon', 3),
+    photos: minis('urban-trail-lyon', 5, 10, 6),
+    galerie: serie('urban-trail-lyon', 16),
     description: aCompleter,
   },
   {
-    titre: 'Les coureurs',
+    titre: 'Jean',
+    sousTitre: 'Shooting athlète',
+    type: 'photo',
+    categorie: 'Athlètes',
+    couverture: mini('shooting-athlete-jean', 4),
+    photos: minis('shooting-athlete-jean', 14, 7, 13),
+    galerie: serie('shooting-athlete-jean', 15),
+    description: aCompleter,
+  },
+  {
+    titre: 'Sport en salle',
     sousTitre: 'Reportage photo',
     type: 'photo',
     categorie: 'Athlètes',
-    couverture: '/images/tdf-coureur.webp',
-    photos: ['/images/file.webp', '/images/tdf-paris.webp'],
+    couverture: mini('sport-en-salle', 2),
+    photos: minis('sport-en-salle', 7, 1, 5),
+    galerie: serie('sport-en-salle', 9),
+    description: aCompleter,
+  },
+  {
+    titre: 'Équipement en montagne',
+    sousTitre: 'Shooting produit',
+    type: 'photo',
+    categorie: 'Marques',
+    couverture: mini('equipement-montagne', 4),
+    photos: minis('equipement-montagne', 2, 11, 6),
+    galerie: serie('equipement-montagne', 11),
     description: aCompleter,
   },
 ];

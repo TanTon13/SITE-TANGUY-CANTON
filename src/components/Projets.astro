@@ -1,6 +1,7 @@
 ---
 // Affiche une liste de projets, en mosaïque (page Work) ou en cartes (accueil).
-// Clic : ouvre la fenêtre de description, ou le lien externe si le projet en a un.
+// Clic : ouvre la fenêtre du projet (galerie photo, extraits vidéo, description,
+// et bouton vers le projet final en ligne si le projet a un lien).
 // Survol : extrait vidéo en boucle (projet vidéo) ou défilé de photos (projet photo).
 import type { Projet } from '../data/projets';
 interface Props { projets: Projet[]; variante?: 'mosaique' | 'cartes' }
@@ -8,13 +9,20 @@ const { projets, variante = 'mosaique' } = Astro.props;
 ---
 <div class:list={['grille', variante]}>
   {projets.map((p) => {
-    const Tag = p.lien ? 'a' : 'button';
-    const attrs = p.lien
-      ? { href: p.lien.url, target: '_blank', rel: 'noopener' }
-      : { type: 'button', 'data-titre': p.titre, 'data-sous-titre': p.sousTitre, 'data-description': p.description ?? '', 'data-image': p.couverture, 'aria-haspopup': 'dialog' };
+    const attrs = {
+      type: 'button',
+      'data-titre': p.titre,
+      'data-sous-titre': p.sousTitre,
+      'data-description': p.description ?? '',
+      'data-galerie': JSON.stringify(p.galerie?.length ? p.galerie : [p.couverture]),
+      'data-extraits': JSON.stringify(p.extraits ?? []),
+      'data-lien': p.lien ? p.lien.url : '',
+      'data-reseau': p.lien ? p.lien.reseau : '',
+      'aria-haspopup': 'dialog',
+    };
     const images = p.type === 'photo' ? [p.couverture, ...(p.photos ?? [])] : [p.couverture];
     return (
-      <Tag class:list={['projet', p.type, { kb: p.type === 'video' && !p.video }]} data-categorie={p.categorie} {...attrs}>
+      <button class:list={['projet', p.type, { kb: p.type === 'video' && !p.video }]} data-categorie={p.categorie} {...attrs}>
         <div class="media">
           {images.map((src, i) => (
             <img class:list={['lay', { on: i === 0 }]} src={src} alt="" loading="lazy" decoding="async" />
@@ -32,15 +40,26 @@ const { projets, variante = 'mosaique' } = Astro.props;
         {variante === 'cartes' && (
           <p class="legende">{p.titre} <span>- {p.sousTitre}</span></p>
         )}
-      </Tag>
+      </button>
     );
   })}
 </div>
 
 <dialog class="fiche">
   <button class="x" type="button" aria-label="Fermer">×</button>
-  <img alt="" />
-  <div class="bd"><h3></h3><p class="meta"></p><p class="desc"></p></div>
+  <div class="vue">
+    <img class="grande" alt="" />
+    <button class="nav prec" type="button" aria-label="Photo précédente">‹</button>
+    <button class="nav suiv" type="button" aria-label="Photo suivante">›</button>
+    <span class="compte"></span>
+  </div>
+  <div class="vignettes"></div>
+  <div class="bd">
+    <h3></h3><p class="meta"></p>
+    <div class="extraits"></div>
+    <p class="desc"></p>
+    <a class="voir" target="_blank" rel="noopener"></a>
+  </div>
 </dialog>
 
 <style>
@@ -87,14 +106,33 @@ const { projets, variante = 'mosaique' } = Astro.props;
   @media (prefers-reduced-motion: reduce) { .lay { transition: none; } .kb:hover .lay.on { animation: none; } }
 
   /* Fenêtre projet */
-  .fiche { border: 0; border-radius: 24px; padding: 0; max-width: min(640px, 92vw); width: 100%; background: var(--bg); color: var(--ink); }
-  .fiche::backdrop { background: rgba(17,17,17,.7); }
-  .fiche img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .fiche { border: 0; border-radius: 24px; padding: 0; max-width: min(980px, 94vw); width: 100%; max-height: 94vh; background: var(--bg); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
+  .fiche::backdrop { background: rgba(17,17,17,.78); }
+  .vue { position: relative; background: #0d0d0d; display: grid; place-items: center; }
+  .grande { width: 100%; height: min(68vh, 640px); object-fit: contain; }
+  .nav { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(17,17,17,.55); color: #fff; font-size: 28px; line-height: 1; cursor: pointer; transition: background .2s; }
+  .nav:hover { background: rgba(17,17,17,.85); }
+  .prec { left: 12px; } .suiv { right: 12px; }
+  .compte { position: absolute; bottom: 10px; right: 14px; font-size: 13px; color: #fff; opacity: .8; }
+  .fiche.seule .nav, .fiche.seule .compte, .fiche.seule .vignettes { display: none; }
+  .vignettes { display: flex; gap: 6px; padding: 8px; overflow-x: auto; background: #0d0d0d; scrollbar-width: thin; }
+  .vignettes button { flex: 0 0 auto; width: 72px; height: 54px; padding: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; background: none; cursor: pointer; opacity: .55; transition: opacity .2s, border-color .2s; }
+  .vignettes button.on, .vignettes button:hover { opacity: 1; }
+  .vignettes button.on { border-color: #fff; }
+  .vignettes img { width: 100%; height: 100%; object-fit: cover; }
   .bd { padding: clamp(24px, 4vw, 40px); }
   .bd h3 { font-size: clamp(26px, 3vw, 36px); font-weight: 800; }
   .meta { color: var(--mute); margin: 8px 0 18px; }
   .desc { white-space: pre-line; }
-  .x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(17,17,17,.6); color: #fff; font-size: 22px; cursor: pointer; }
+  .desc:empty { display: none; }
+  .extraits { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 18px; }
+  .extraits:empty { display: none; }
+  .extraits video { width: 100%; border-radius: 10px; background: #111; }
+  .voir { display: inline-block; margin-top: 22px; padding: 12px 22px; border-radius: 999px; background: var(--ink); color: var(--bg); text-decoration: none; font: 500 15px var(--title); transition: opacity .2s; }
+  .voir:hover { opacity: .8; }
+  .voir:not([href]) { display: none; }
+  .x { position: absolute; top: 12px; right: 12px; z-index: 3; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(17,17,17,.6); color: #fff; font-size: 22px; cursor: pointer; }
+  @media (max-width: 640px) { .grande { height: 52vh; } .nav { width: 38px; height: 38px; font-size: 22px; } .vignettes button { width: 56px; height: 42px; } }
 </style>
 
 <script>
@@ -125,20 +163,62 @@ const { projets, variante = 'mosaique' } = Astro.props;
     el.addEventListener('blur', stop);
   });
 
-  // Fenêtre de description
+  // Fenêtre du projet
+  const enMini = (src: string) => src.replace(/^(\/images\/projets\/[^/]+)\/(\d+\.jpg)$/, '$1/mini/$2');
   document.querySelectorAll<HTMLDialogElement>('dialog.fiche').forEach((dlg) => {
     const grille = dlg.previousElementSibling as HTMLElement;
-    const img = dlg.querySelector('img')!;
+    const grande = dlg.querySelector<HTMLImageElement>('.grande')!;
+    const vignettes = dlg.querySelector<HTMLElement>('.vignettes')!;
+    const compte = dlg.querySelector<HTMLElement>('.compte')!;
+    const extraits = dlg.querySelector<HTMLElement>('.extraits')!;
+    const voir = dlg.querySelector<HTMLAnchorElement>('.voir')!;
+    let galerie: string[] = [];
+    let idx = 0;
+    const montre = (n: number) => {
+      idx = (n + galerie.length) % galerie.length;
+      grande.src = galerie[idx];
+      compte.textContent = `${idx + 1} / ${galerie.length}`;
+      vignettes.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === idx));
+      vignettes.children[idx]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      const suivante = galerie[(idx + 1) % galerie.length];
+      if (suivante) new Image().src = suivante;
+    };
     grille.querySelectorAll<HTMLButtonElement>('button.projet').forEach((b) => {
       b.addEventListener('click', () => {
         const d = b.dataset;
-        img.src = d.image ?? '';
+        galerie = JSON.parse(d.galerie || '[]');
+        dlg.classList.toggle('seule', galerie.length < 2);
+        vignettes.replaceChildren(...galerie.map((src, i) => {
+          const v = document.createElement('button');
+          v.type = 'button';
+          v.setAttribute('aria-label', `Photo ${i + 1}`);
+          v.innerHTML = `<img src="${enMini(src)}" alt="" loading="lazy" decoding="async">`;
+          v.addEventListener('click', () => montre(i));
+          return v;
+        }));
+        extraits.replaceChildren(...(JSON.parse(d.extraits || '[]') as string[]).map((src) => {
+          const v = document.createElement('video');
+          Object.assign(v, { src, muted: true, loop: true, playsInline: true, autoplay: !reduit, controls: true, preload: 'metadata' });
+          return v;
+        }));
         dlg.querySelector('h3')!.textContent = d.titre ?? '';
         dlg.querySelector('.meta')!.textContent = d.sousTitre ?? '';
         dlg.querySelector('.desc')!.textContent = d.description ?? '';
+        if (d.lien) { voir.href = d.lien; voir.textContent = `Voir le projet sur ${d.reseau || 'le web'} →`; }
+        else { voir.removeAttribute('href'); voir.textContent = ''; }
+        montre(0);
         dlg.showModal();
+        dlg.scrollTop = 0;
       });
     });
+    dlg.querySelector('.prec')!.addEventListener('click', () => montre(idx - 1));
+    dlg.querySelector('.suiv')!.addEventListener('click', () => montre(idx + 1));
+    dlg.addEventListener('keydown', (e) => {
+      if (galerie.length < 2) return;
+      if (e.key === 'ArrowLeft') montre(idx - 1);
+      if (e.key === 'ArrowRight') montre(idx + 1);
+    });
+    dlg.addEventListener('close', () => { extraits.replaceChildren(); grande.removeAttribute('src'); });
     dlg.querySelector('.x')!.addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   });

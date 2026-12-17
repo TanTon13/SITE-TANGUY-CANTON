@@ -31,7 +31,7 @@ export const drone = {
   texte:
     'Le drone donne une autre lecture de votre événement ou de votre marque : l’ampleur d’un départ de course, un tracé en montagne, un lieu vu d’en haut, un athlète suivi en mouvement. Je l’intègre à vos reportages ou en prestation dédiée.',
   points: ['Plans aériens pour films et réseaux sociaux', 'Photos aériennes de lieux et d’événements', 'Suivi d’athlètes en mouvement'],
-  image: '/images/tdf-paris.webp',
+  image: '/images/projets/tour-de-france/26.jpg',
 };
 
 export const surMesure = {

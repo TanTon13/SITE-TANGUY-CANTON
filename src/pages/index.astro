@@ -8,7 +8,10 @@ import { clients } from '../data/clients';
 <Base>
   <section class="hero">
     {site.videoAccueil
-      ? <video class="bg" src={site.videoAccueil} autoplay muted loop playsinline poster={site.photosAccueil[0]}></video>
+      ? <video class="bg" autoplay muted loop playsinline preload="auto" poster={site.posterAccueil || site.photosAccueil[0]} aria-hidden="true">
+          {site.videoAccueilMobile && <source src={site.videoAccueilMobile} type="video/mp4" media="(max-width: 900px)" />}
+          <source src={site.videoAccueil} type="video/mp4" />
+        </video>
       : site.photosAccueil.map((src, i) => <div class="sl" style={`background-image:url(${src});animation-delay:${i * 6 - 1.5}s`}></div>)}
     <div class="fondu"></div>
     <div class="in">
@@ -46,6 +49,13 @@ import { clients } from '../data/clients';
     </div>
   </section>
 </Base>
+
+<script>
+  // Mouvement réduit demandé : la vidéo de fond reste sur sa première image
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelector<HTMLVideoElement>('.hero video')?.pause();
+  }
+</script>
 
 <style>
   .hero { position: relative; height: 100vh; height: 100svh; min-height: 520px; max-height: 1000px; display: grid; place-items: center; text-align: center; color: #fff; background: #111; overflow: hidden; }
