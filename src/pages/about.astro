@@ -4,7 +4,7 @@ import { etapes } from '../data/parcours';
 import EnTete from '../components/EnTete.astro';
 import { site } from '../data/site';
 import Coureur from '../components/Coureur.astro';
-// Titre de l'en-tête : le mot entre <strong> est en gras, le reste plus fin
+// Titre de l'en-tête : le mot-clé entre <strong> passe en sans serif gras
 const titre = 'J’allie <strong>passion</strong> et travail';
 ---
 <Base title="About" description="Le parcours de Tanguy Canton, photographe et vidéaste sport & outdoor.">
@@ -23,7 +23,7 @@ const titre = 'J’allie <strong>passion</strong> et travail';
             <li class="step">
               <div class="dot"></div>
               <div class="ph"><img src={e.image} alt="" loading="lazy" /></div>
-              <div class="tx"><div class="cp">{e.repere}</div><h2>{e.titre}</h2><p>{e.texte}</p></div>
+              <div class="tx"><div class="cp">{e.repere}</div><h2 set:html={e.titre} /><p>{e.texte}</p></div>
             </li>
           ))}
         </ol>

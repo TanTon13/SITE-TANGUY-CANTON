@@ -11,6 +11,7 @@
   --pad: max(5vw, 16px);
   --radius: 28px;
   --title: 'Archivo', system-ui, sans-serif;
+  --serif: 'DM Serif Display', Georgia, serif;
   --text: 'Montserrat', system-ui, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
@@ -28,6 +29,9 @@ img, video { max-width: 100%; display: block; }
 a { color: inherit; }
 h1, h2, h3 { font-family: var(--title); line-height: 1; margin: 0; letter-spacing: -0.035em; }
 h2 { font-size: clamp(30px, 3.6vw, 48px); font-weight: 800; }
+/* Grands titres : police serif, et le mot-clé (entre <strong>) en sans serif gras */
+h1, h2, .titre { font-family: var(--serif); font-weight: 400 !important; letter-spacing: -0.01em !important; text-transform: none !important; }
+h1 strong, h2 strong, .titre strong { font-family: var(--title); font-weight: 800; letter-spacing: -0.045em; }
 h3 { font-weight: 600; }
 p { margin: 0 0 1em; }
 .band { padding: clamp(64px, 9vw, 140px) var(--pad); }

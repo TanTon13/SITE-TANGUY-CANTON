@@ -12,7 +12,7 @@ import { clients } from '../data/clients';
       : site.photosAccueil.map((src, i) => <div class="sl" style={`background-image:url(${src});animation-delay:${i * 6 - 1.5}s`}></div>)}
     <div class="fondu"></div>
     <div class="in">
-      <h1>{site.nom}</h1>
+      <h1 set:html={site.titreAccueil} />
       <p>{site.metier}</p>
     </div>
     <a class="fleche" href="#projets" aria-label="Voir mes derniers projets">
@@ -22,7 +22,7 @@ import { clients } from '../data/clients';
 
   <section class="band" id="projets">
     <div class="wrap">
-      <h2>Derniers projets</h2>
+      <h2>Derniers <strong>projets</strong></h2>
       <Projets projets={projetsAccueil} variante="cartes" />
       <p class="tous"><a href="/work">Voir tous les projets →</a></p>
     </div>
@@ -37,7 +37,7 @@ import { clients } from '../data/clients';
 
   <section class="band confiance">
     <div class="wrap">
-      <h2>Ils m’ont fait confiance</h2>
+      <h2>Ils m’ont fait <strong>confiance</strong></h2>
       <ul class="logos">
         {clients.map((c) => (
           <li>{c.logo ? <img src={c.logo} alt={c.nom} loading="lazy" /> : <span>{c.nom}</span>}</li>
@@ -56,7 +56,7 @@ import { clients } from '../data/clients';
   /* Fondu vers le fond du site en bas de la vidéo */
   .fondu { position: absolute; left: 0; right: 0; bottom: 0; height: 38%; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg) 70%, transparent) 55%, var(--bg)); pointer-events: none; }
   .in { position: relative; padding: 0 16px; }
-  h1 { font-size: clamp(34px, 5.2vw, 76px); font-weight: 800; text-transform: uppercase; letter-spacing: -0.06em; }
+  h1 { font-size: clamp(40px, 6vw, 88px); line-height: 1; }
   .in p { margin: 12px 0 0; font: italic 500 clamp(15px, 1.5vw, 20px) var(--title); opacity: .92; }
   .fleche { position: absolute; left: 50%; bottom: 28px; width: 52px; height: 52px; margin-left: -26px; display: grid; place-items: center; color: #F7F7F5; animation: rebond 2.2s ease-in-out infinite; }
   .fleche svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -75,7 +75,7 @@ import { clients } from '../data/clients';
   @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
   .confiance { padding-top: 0; text-align: center; }
   @media (max-width: 640px) {
-    h1 { font-size: 30px; }
+    h1 { font-size: 38px; }
     .in p { font-size: 13px; }
     .fleche { bottom: 16px; }
     .fleche svg { width: 26px; height: 26px; }

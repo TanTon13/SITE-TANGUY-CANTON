@@ -1,0 +1,64 @@
+---
+// Un tracé façon trace GPS se dessine derrière la souris et s'estompe.
+// (désactivé sur écrans tactiles et si l'utilisateur limite les animations)
+---
+<canvas class="trace-souris" aria-hidden="true"></canvas>
+
+<style>
+  .trace-souris { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 15; pointer-events: none; }
+</style>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('.trace-souris')!;
+  const actif = matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!actif) canvas.remove();
+  else {
+    const ctx = canvas.getContext('2d')!;
+    const DUREE = 900; // ms avant que le tracé ne disparaisse
+    const points: { x: number; y: number; t: number }[] = [];
+    let anim = 0;
+    const taille = () => {
+      const r = devicePixelRatio || 1;
+      canvas.width = innerWidth * r; canvas.height = innerHeight * r;
+      ctx.setTransform(r, 0, 0, r, 0, 0);
+    };
+    taille();
+    addEventListener('resize', taille);
+
+    const dessiner = () => {
+      const now = performance.now();
+      while (points.length && now - points[0].t > DUREE) points.shift();
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      for (let i = 1; i < points.length; i++) {
+        const a = points[i - 1], b = points[i];
+        const vie = 1 - (now - b.t) / DUREE;           // 1 = récent, 0 = effacé
+        ctx.strokeStyle = `rgba(216, 208, 195, ${0.9 * vie})`;  // sable de la DA
+        ctx.lineWidth = 1 + 2 * vie;
+        ctx.beginPath();
+        // courbe lissée entre les points
+        const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo(a.x, a.y, mx, my); ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+      // petit point au bout, comme la position GPS
+      const d = points[points.length - 1];
+      if (d) {
+        const vie = 1 - (now - d.t) / DUREE;
+        ctx.fillStyle = `rgba(216, 208, 195, ${vie})`;
+        ctx.beginPath(); ctx.arc(d.x, d.y, 3.5, 0, Math.PI * 2); ctx.fill();
+      }
+      anim = points.length ? requestAnimationFrame(dessiner) : 0;
+    };
+
+    addEventListener('pointermove', (e) => {
+      const p = points[points.length - 1];
+      if (p && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 4) return;
+      points.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+      if (!anim) anim = requestAnimationFrame(dessiner);
+    }, { passive: true });
+    // au scroll, le tracé reste attaché à la page
+    let precY = scrollY;
+    addEventListener('scroll', () => { const dy = scrollY - precY; precY = scrollY; points.forEach((p) => (p.y -= dy)); }, { passive: true });
+  }
+</script>

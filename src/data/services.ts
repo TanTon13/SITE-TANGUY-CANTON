@@ -3,7 +3,7 @@ export const titreServices = 'Production photo et vidéo de marque et d’évén
 
 export const categories = [
   {
-    titre: 'Événements',
+    titre: '<strong>Événements</strong>',
     prestations: [
       'Reportage photo',
       'Film récapitulatif',
@@ -14,7 +14,7 @@ export const categories = [
     ],
   },
   {
-    titre: 'Image de marque & athlètes',
+    titre: 'Image de marque &amp; <strong>athlètes</strong>',
     prestations: [
       'Production de contenus réguliers',
       'Contenus pour les réseaux sociaux',
@@ -25,7 +25,7 @@ export const categories = [
 ];
 
 export const surMesure = {
-  accroche: 'Chaque projet est différent.',
+  accroche: 'Chaque projet est <strong>différent</strong>.',
   texte:
     'Les besoins, les formats et les contraintes varient selon votre activité et vos objectifs. Je construis donc chaque prestation sur mesure, en fonction des contenus dont vous avez réellement besoin.',
 };
