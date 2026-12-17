@@ -29,16 +29,32 @@
     taille();
     addEventListener('resize', taille);
 
-    // Empreinte de chaussure de running (semelle + talon), orientée vers « a »
+    // Empreinte de chaussure de trail : semelle avec crampons en chevrons
+    const semelle = new Path2D(
+      'M0.5 -11 C 4 -11, 5 -7, 4.8 -3.5 C 4.6 -1, 3.4 1, 3.4 3 C 3.4 6, 4.2 8.5, 2.6 10.5 C 1.2 12, -1.6 12, -3 10.5 C -4.4 9, -3.8 6, -3.6 3 C -3.4 0.5, -5 -2, -4.6 -5.5 C -4.2 -9, -2.6 -11, 0.5 -11 Z'
+    );
+    const crampons = new Path2D();
+    for (let y = -9.5; y <= 10.5; y += 2.6) {
+      for (const x of [-2.4, 1.6]) {
+        // petit chevron
+        crampons.moveTo(x - 1.3, y + 0.7); crampons.lineTo(x, y - 0.5); crampons.lineTo(x + 1.3, y + 0.7);
+      }
+    }
     const empreinte = (p: Pas, alpha: number) => {
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.a + Math.PI / 2);
-      ctx.scale(p.g ? 1.5 : -1.5, 1.5);
-      ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 4;
-      ctx.fillStyle = `rgba(216, 208, 195, ${alpha})`;   // sable de la DA
-      ctx.beginPath(); ctx.ellipse(0.6, -4, 3.6, 5.6, 0.12, 0, Math.PI * 2); ctx.fill(); // avant du pied
-      ctx.beginPath(); ctx.ellipse(-0.2, 5.4, 2.6, 3.2, 0, 0, Math.PI * 2); ctx.fill();   // talon
+      ctx.scale(p.g ? 1.25 : -1.25, 1.25);
+      ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 4;
+      // contour de la semelle
+      ctx.strokeStyle = `rgba(216, 208, 195, ${alpha})`;   // sable de la DA
+      ctx.lineWidth = 0.9;
+      ctx.stroke(semelle);
+      // crampons, coupés à la forme de la semelle
+      ctx.shadowBlur = 0;
+      ctx.clip(semelle);
+      ctx.lineWidth = 1.1; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.stroke(crampons);
       ctx.restore();
     };
 
