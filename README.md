@@ -22,7 +22,8 @@ Conseils médias :
 - Extraits vidéo de survol : 5 à 10 s, sans son, `.mp4`, moins de 5 Mo.
 - Vidéo de fond de l'accueil : 15 à 30 s, sans son, `.mp4`, moins de 15 Mo.
 
-Chaque modification envoyée sur GitHub (branche `main`) met le site en ligne à jour tout seul en une minute environ.
+Chaque modification envoyée sur GitHub (branche `main`, branche de production Vercel) met le site en ligne à jour tout seul en une minute environ.
+Adresse : https://site-tanguy-canton.vercel.app (protégée tant que le site n’est pas lancé).
 
 ## Variables d'environnement (sur Vercel)
 
