@@ -1,6 +1,6 @@
 ---
-// Un tracé façon trace GPS se dessine derrière la souris et s'estompe.
-// (désactivé sur écrans tactiles et si l'utilisateur limite les animations)
+// Des traces de pas apparaissent derrière la souris, comme si un coureur passait,
+// puis s'estompent. (désactivé sur écrans tactiles et si l'utilisateur limite les animations)
 ---
 <canvas class="trace-souris" aria-hidden="true"></canvas>
 
@@ -14,9 +14,13 @@
   if (!actif) canvas.remove();
   else {
     const ctx = canvas.getContext('2d')!;
-    const DUREE = 900; // ms avant que le tracé ne disparaisse
-    const points: { x: number; y: number; t: number }[] = [];
-    let anim = 0;
+    const DUREE = 1400;   // ms avant qu'une empreinte disparaisse
+    const FOULEE = 46;    // distance entre deux pas (px)
+    const ECART = 10;     // écart gauche / droite
+    type Pas = { x: number; y: number; a: number; g: boolean; t: number };
+    const pas: Pas[] = [];
+    let anim = 0, dernier: { x: number; y: number } | null = null, gauche = true;
+
     const taille = () => {
       const r = devicePixelRatio || 1;
       canvas.width = innerWidth * r; canvas.height = innerHeight * r;
@@ -25,40 +29,54 @@
     taille();
     addEventListener('resize', taille);
 
+    // Empreinte de chaussure de running (semelle + talon), orientée vers « a »
+    const empreinte = (p: Pas, alpha: number) => {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.a + Math.PI / 2);
+      ctx.scale(p.g ? 1.5 : -1.5, 1.5);
+      ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 4;
+      ctx.fillStyle = `rgba(216, 208, 195, ${alpha})`;   // sable de la DA
+      ctx.beginPath(); ctx.ellipse(0.6, -4, 3.6, 5.6, 0.12, 0, Math.PI * 2); ctx.fill(); // avant du pied
+      ctx.beginPath(); ctx.ellipse(-0.2, 5.4, 2.6, 3.2, 0, 0, Math.PI * 2); ctx.fill();   // talon
+      ctx.restore();
+    };
+
     const dessiner = () => {
       const now = performance.now();
-      while (points.length && now - points[0].t > DUREE) points.shift();
+      while (pas.length && now - pas[0].t > DUREE) pas.shift();
       ctx.clearRect(0, 0, innerWidth, innerHeight);
-      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      for (let i = 1; i < points.length; i++) {
-        const a = points[i - 1], b = points[i];
-        const vie = 1 - (now - b.t) / DUREE;           // 1 = récent, 0 = effacé
-        ctx.strokeStyle = `rgba(216, 208, 195, ${0.9 * vie})`;  // sable de la DA
-        ctx.lineWidth = 1 + 2 * vie;
-        ctx.beginPath();
-        // courbe lissée entre les points
-        const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-        ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo(a.x, a.y, mx, my); ctx.lineTo(b.x, b.y);
-        ctx.stroke();
+      for (const p of pas) {
+        const vie = 1 - (now - p.t) / DUREE;
+        empreinte(p, 0.85 * vie * vie);
       }
-      // petit point au bout, comme la position GPS
-      const d = points[points.length - 1];
-      if (d) {
-        const vie = 1 - (now - d.t) / DUREE;
-        ctx.fillStyle = `rgba(216, 208, 195, ${vie})`;
-        ctx.beginPath(); ctx.arc(d.x, d.y, 3.5, 0, Math.PI * 2); ctx.fill();
-      }
-      anim = points.length ? requestAnimationFrame(dessiner) : 0;
+      anim = pas.length ? requestAnimationFrame(dessiner) : 0;
     };
 
     addEventListener('pointermove', (e) => {
-      const p = points[points.length - 1];
-      if (p && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 4) return;
-      points.push({ x: e.clientX, y: e.clientY, t: performance.now() });
-      if (!anim) anim = requestAnimationFrame(dessiner);
+      const x = e.clientX, y = e.clientY;
+      if (!dernier) { dernier = { x, y }; return; }
+      let dx = x - dernier.x, dy = y - dernier.y, d = Math.hypot(dx, dy);
+      // un pas à chaque foulée parcourue
+      while (d >= FOULEE) {
+        const a = Math.atan2(dy, dx);
+        const cx = dernier.x + Math.cos(a) * FOULEE, cy = dernier.y + Math.sin(a) * FOULEE;
+        const n = gauche ? -1 : 1; // décalage perpendiculaire gauche / droite
+        pas.push({ x: cx + Math.cos(a + Math.PI / 2) * ECART * n, y: cy + Math.sin(a + Math.PI / 2) * ECART * n, a, g: gauche, t: performance.now() });
+        gauche = !gauche;
+        dernier = { x: cx, y: cy };
+        dx = x - cx; dy = y - cy; d = Math.hypot(dx, dy);
+      }
+      if (!anim && pas.length) anim = requestAnimationFrame(dessiner);
     }, { passive: true });
-    // au scroll, le tracé reste attaché à la page
+    addEventListener('pointerleave', () => (dernier = null));
+
+    // au scroll, les traces restent posées sur la page
     let precY = scrollY;
-    addEventListener('scroll', () => { const dy = scrollY - precY; precY = scrollY; points.forEach((p) => (p.y -= dy)); }, { passive: true });
+    addEventListener('scroll', () => {
+      const dy = scrollY - precY; precY = scrollY;
+      pas.forEach((p) => (p.y -= dy));
+      if (dernier) dernier.y -= dy;
+    }, { passive: true });
   }
 </script>
