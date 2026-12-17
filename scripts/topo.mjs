@@ -40,7 +40,7 @@ const paths = contours().size([W, W]).thresholds(thresholds)(values).map((c, k) 
   const d = c.coordinates.flat().map((ring) =>
     'M' + ring.map(([x, y]) => `${r((x - PAD) * cell)} ${r((y - PAD) * cell)}`).join('L') + 'Z').join('');
   const major = k % 5 === 0;
-  return `<path d="${d}" stroke-width="${major ? 1.4 : 0.8}"/>`;
+  return `<path d="${d}" stroke-width="${major ? 2.2 : 1.4}"/>`;
 });
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${T}" height="${T}" viewBox="0 0 ${T} ${T}"><g fill="none" stroke="#F7F7F5" stroke-opacity="1" stroke-linejoin="round">${paths.join('')}</g></svg>`;

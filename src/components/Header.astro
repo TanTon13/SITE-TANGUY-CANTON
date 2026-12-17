@@ -10,11 +10,8 @@ const liens = [
 <header id="hd">
   <a class="logo" href="/">{site.nom}</a>
   <nav aria-label="Navigation principale">
-    {liens.map((l, i) => (
-      <>
-        {i > 0 && <span aria-hidden="true">-</span>}
-        <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
-      </>
+    {liens.map((l) => (
+      <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
     ))}
   </nav>
   <a class="ct-link" href="/contact" aria-current={path === '/contact' ? 'page' : undefined}>contact</a>
@@ -36,21 +33,19 @@ const liens = [
   header { text-shadow: 0 1px 8px rgba(0,0,0,.25); }
   header.cache { transform: translateY(-110%); }
   .logo { font: 800 20px/1 var(--title); text-decoration: none; text-transform: uppercase; letter-spacing: -0.03em; color: #F7F7F5; }
-  nav { display: flex; gap: 6px; font-size: 15px; }
+  nav { display: flex; gap: clamp(16px, 2.4vw, 36px); font-size: 15px; }
   nav a, .ct-link { text-decoration: none; padding: 10px 8px; color: rgba(247, 247, 245, .7); transition: color .2s; }
   nav a:hover, .ct-link:hover, nav a[aria-current], .ct-link[aria-current] { color: #fff; }
   nav a[aria-current], .ct-link[aria-current] { font-weight: 500; }
-  nav span { padding: 10px 0; opacity: .35; }
   .ct-link { justify-self: end; font-size: 15px; padding: 10px 0; }
   @media (max-width: 640px) {
     /* Téléphone : logo centré en haut, menu centré dessous */
     header { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 4px; padding: 16px var(--pad) 12px; }
     .logo { flex-basis: 100%; text-align: center; font-size: 17px; margin-bottom: 4px; }
-    nav { font-size: 13px; }
+    nav { font-size: 13px; gap: 14px; }
+    header { column-gap: 14px; }
     nav a { padding: 6px 6px; }
-    nav span { padding: 6px 0; }
-    .ct-link { font-size: 13px; padding: 6px 6px; }
-    .ct-link::before { content: '-'; padding-right: 10px; color: rgba(247, 247, 245, .35); }
+      .ct-link { font-size: 13px; padding: 6px 6px; }
   }
 </style>
 
