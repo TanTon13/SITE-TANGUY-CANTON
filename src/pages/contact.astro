@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Contact" description="Parlons de votre projet photo ou vidéo.">
+  <section class="band">
+    <div class="contact">
+      <h1>Parlons de votre projet</h1>
+      <form id="f" novalidate>
+        <label class="sr-only" for="f-mail">Votre e-mail</label>
+        <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="Votre e-mail" required maxlength="200" />
+        <label class="sr-only" for="f-msg">Votre message</label>
+        <textarea id="f-msg" name="message" placeholder="Votre message" required maxlength="5000"></textarea>
+        <!-- Champ piège anti-robots, invisible pour les humains -->
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="btn" type="submit">Envoyer</button>
+        <p class="etat" id="etat" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact { max-width: 620px; margin: 0 auto; }
+  h1 { font-size: clamp(34px, 4.6vw, 60px); font-weight: 800; text-align: center; margin-bottom: 48px; }
+  form { display: grid; gap: 16px; }
+  input, textarea { font: 16px var(--text); padding: 16px 18px; border-radius: 14px; border: 1.5px solid var(--line); background: transparent; color: var(--ink); min-height: 52px; width: 100%; }
+  textarea { min-height: 180px; resize: vertical; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .btn { justify-self: center; margin-top: 8px; }
+  .etat { text-align: center; color: var(--mute); min-height: 1.7em; margin: 0; }
+  .etat.err { color: #a33; }
+</style>
+
+<script>
+  const f = document.getElementById('f') as HTMLFormElement;
+  const etat = document.getElementById('etat')!;
+  const btn = f.querySelector('button')!;
+  const dire = (t: string, err = false) => { etat.textContent = t; etat.classList.toggle('err', err); };
+
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(f)) as Record<string, string>;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email ?? '')) return dire('Indiquez une adresse e-mail valide.', true);
+    if ((data.message ?? '').trim().length < 5) return dire('Écrivez votre message.', true);
+    btn.disabled = true;
+    dire('Envoi en cours…');
+    try {
+      const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      if (!res.ok) throw new Error();
+      f.reset();
+      dire('Merci, votre message est bien envoyé. Je vous réponds vite.');
+    } catch {
+      dire('L’envoi n’a pas fonctionné. Réessayez ou écrivez-moi directement par e-mail.', true);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>

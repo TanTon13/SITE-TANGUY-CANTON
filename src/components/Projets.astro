@@ -1,0 +1,134 @@
+---
+// Affiche une liste de projets, en mosaïque (page Work) ou en cartes (accueil).
+// Clic : ouvre la fenêtre de description, ou le lien externe si le projet en a un.
+// Survol : extrait vidéo en boucle (projet vidéo) ou défilé de photos (projet photo).
+import type { Projet } from '../data/projets';
+interface Props { projets: Projet[]; variante?: 'mosaique' | 'cartes' }
+const { projets, variante = 'mosaique' } = Astro.props;
+---
+<div class:list={['grille', variante]}>
+  {projets.map((p) => {
+    const Tag = p.lien ? 'a' : 'button';
+    const attrs = p.lien
+      ? { href: p.lien.url, target: '_blank', rel: 'noopener' }
+      : { type: 'button', 'data-titre': p.titre, 'data-sous-titre': p.sousTitre, 'data-description': p.description ?? '', 'data-image': p.couverture, 'aria-haspopup': 'dialog' };
+    const images = p.type === 'photo' ? [p.couverture, ...(p.photos ?? [])] : [p.couverture];
+    return (
+      <Tag class:list={['projet', p.type, { kb: p.type === 'video' && !p.video }]} {...attrs}>
+        <div class="media">
+          {images.map((src, i) => (
+            <img class:list={['lay', { on: i === 0 }]} src={src} alt="" loading="lazy" decoding="async" />
+          ))}
+          {p.type === 'video' && p.video && (
+            <video class="lay vid" src={p.video} muted loop playsinline preload="none" aria-hidden="true"></video>
+          )}
+          {variante === 'mosaique' && (
+            <div class="cap">
+              <h3>{p.titre}</h3>
+              <span>{p.sousTitre}</span>
+              {p.lien && <span class="ext">↗ {p.lien.reseau}</span>}
+            </div>
+          )}
+        </div>
+        {variante === 'cartes' && (
+          <p class="legende">{p.titre} <span>- {p.sousTitre}</span>{p.lien && <span> ↗</span>}</p>
+        )}
+      </Tag>
+    );
+  })}
+</div>
+
+<dialog class="fiche">
+  <button class="x" type="button" aria-label="Fermer">×</button>
+  <img alt="" />
+  <div class="bd"><h3></h3><p class="meta"></p><p class="desc"></p></div>
+</dialog>
+
+<style>
+  .projet { display: block; position: relative; border: 0; padding: 0; margin: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+  .media { position: relative; overflow: hidden; background: #111; }
+  .lay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s, transform .6s; }
+  .lay.on { opacity: 1; }
+  .vid { opacity: 0; }
+  .projet.playing .vid { opacity: 1; }
+  @keyframes kb { from { transform: scale(1.05) translateX(0); } to { transform: scale(1.18) translateX(-4%); } }
+  .kb:hover .lay.on, .kb:focus-visible .lay.on { animation: kb 6s linear infinite alternate; }
+
+  /* Mosaïque : 4 colonnes bord à bord */
+  .mosaique { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mosaique .media { aspect-ratio: 3 / 4; color: #fff; }
+  .cap { position: absolute; inset: 0; z-index: 2; display: grid; place-content: end start; padding: 22px; background: linear-gradient(transparent 45%, rgba(17,17,17,.75)); opacity: 0; transition: opacity .35s; }
+  .projet:hover .cap, .projet:focus-visible .cap { opacity: 1; }
+  .cap h3 { font-size: clamp(20px, 1.8vw, 26px); }
+  .cap span { font-size: 14px; opacity: .85; margin-top: 6px; display: block; }
+  .cap .ext { font-size: 13px; margin-top: 12px; opacity: .75; }
+  @media (hover: none) { .cap { opacity: 1; } }
+  @media (max-width: 900px) { .mosaique { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* Cartes de l'accueil */
+  .cartes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); margin-top: 44px; }
+  .cartes .media { aspect-ratio: 4 / 5; border-radius: var(--radius); background: var(--sand); }
+  .cartes .projet:hover .lay.on { transform: scale(1.04); }
+  .legende { margin: 14px 0 0; font: 500 17px var(--title); }
+  .legende span { color: var(--mute); font-weight: 400; }
+  @media (max-width: 760px) { .cartes { grid-template-columns: 1fr; } }
+
+  @media (prefers-reduced-motion: reduce) { .lay { transition: none; } .kb:hover .lay.on { animation: none; } }
+
+  /* Fenêtre projet */
+  .fiche { border: 0; border-radius: 24px; padding: 0; max-width: min(640px, 92vw); width: 100%; background: var(--bg); color: var(--ink); }
+  .fiche::backdrop { background: rgba(17,17,17,.7); }
+  .fiche img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .bd { padding: clamp(24px, 4vw, 40px); }
+  .bd h3 { font-size: clamp(26px, 3vw, 36px); font-weight: 800; }
+  .meta { color: var(--mute); margin: 8px 0 18px; }
+  .desc { white-space: pre-line; }
+  .x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(17,17,17,.6); color: #fff; font-size: 22px; cursor: pointer; }
+</style>
+
+<script>
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Survol
+  document.querySelectorAll<HTMLElement>('.projet').forEach((el) => {
+    const video = el.querySelector<HTMLVideoElement>('video');
+    const photos = el.querySelectorAll<HTMLImageElement>('img.lay');
+    let timer: number | undefined;
+    let i = 0;
+    const start = () => {
+      if (video) {
+        video.play().then(() => el.classList.add('playing')).catch(() => {});
+      } else if (el.classList.contains('photo') && photos.length > 1 && !reduit) {
+        const next = () => { photos[i].classList.remove('on'); i = (i + 1) % photos.length; photos[i].classList.add('on'); };
+        next();
+        timer = window.setInterval(next, 900);
+      }
+    };
+    const stop = () => {
+      if (video) { video.pause(); el.classList.remove('playing'); }
+      if (timer) { clearInterval(timer); timer = undefined; photos[i].classList.remove('on'); i = 0; photos[0].classList.add('on'); }
+    };
+    el.addEventListener('mouseenter', start);
+    el.addEventListener('mouseleave', stop);
+    el.addEventListener('focus', start);
+    el.addEventListener('blur', stop);
+  });
+
+  // Fenêtre de description
+  document.querySelectorAll<HTMLDialogElement>('dialog.fiche').forEach((dlg) => {
+    const grille = dlg.previousElementSibling as HTMLElement;
+    const img = dlg.querySelector('img')!;
+    grille.querySelectorAll<HTMLButtonElement>('button.projet').forEach((b) => {
+      b.addEventListener('click', () => {
+        const d = b.dataset;
+        img.src = d.image ?? '';
+        dlg.querySelector('h3')!.textContent = d.titre ?? '';
+        dlg.querySelector('.meta')!.textContent = d.sousTitre ?? '';
+        dlg.querySelector('.desc')!.textContent = d.description ?? '';
+        dlg.showModal();
+      });
+    });
+    dlg.querySelector('.x')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  });
+</script>

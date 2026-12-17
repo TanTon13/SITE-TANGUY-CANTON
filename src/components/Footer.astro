@@ -1,0 +1,27 @@
+---
+import { site } from '../data/site';
+---
+<footer>
+  <div class="wrap">
+    <span class="logo">{site.nom}</span>
+    <span class="s">
+      <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>
+      <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+    </span>
+    <a class="c" href="/contact">contact</a>
+  </div>
+</footer>
+
+<style>
+  footer { background: #111; color: #F7F7F5; padding: 36px var(--pad); }
+  .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+  .logo { font: 800 20px/1 var(--title); text-transform: uppercase; letter-spacing: -0.03em; }
+  .s { display: flex; gap: 24px; }
+  a { text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .c { justify-self: end; }
+  @media (max-width: 600px) {
+    .wrap { grid-template-columns: 1fr; justify-items: center; }
+    .c { justify-self: center; }
+  }
+</style>

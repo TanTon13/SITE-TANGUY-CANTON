@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Projets from '../components/Projets.astro';
+import { site } from '../data/site';
+import { projets, nbProjetsAccueil } from '../data/projets';
+const recents = projets.slice(0, nbProjetsAccueil);
+---
+<Base home>
+  <section class="hero">
+    {site.videoAccueil
+      ? <video class="bg" src={site.videoAccueil} autoplay muted loop playsinline poster={site.photosAccueil[0]}></video>
+      : site.photosAccueil.map((src, i) => <div class="sl" style={`background-image:url(${src});animation-delay:${i * 6 - 1.5}s`}></div>)}
+    <div class="in">
+      <h1>{site.nom}</h1>
+      <p>{site.metier}</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Derniers projets</h2>
+      <Projets projets={recents} variante="cartes" />
+      <p class="tous"><a href="/work">Voir tous les projets →</a></p>
+    </div>
+  </section>
+
+  <section class="band moi">
+    <div class="wrap split">
+      <div class="ph"><img src={site.portrait} alt={`Portrait de ${site.nom}`} loading="lazy" /></div>
+      <div>{site.noteIntention.map((t) => <p>{t}</p>)}</div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; height: 100vh; height: 100svh; min-height: 520px; max-height: 1000px; display: grid; place-items: center; text-align: center; color: #fff; background: #111; overflow: hidden; }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.6); }
+  .sl { position: absolute; inset: 0; background: center / cover; opacity: 0; animation: fade 24s infinite; filter: brightness(.6); }
+  @keyframes fade { 0% { opacity: 0; } 6%, 25% { opacity: 1; } 31%, 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .sl { animation: none; } .sl:first-child { opacity: 1; } }
+  .in { position: relative; padding: 0 16px; }
+  h1 { font-size: clamp(44px, 8vw, 112px); font-weight: 800; text-transform: uppercase; letter-spacing: -0.045em; }
+  .in p { margin: 14px 0 0; font: italic 500 clamp(16px, 1.8vw, 22px) var(--title); opacity: .92; }
+  .tous { margin-top: 28px; text-align: right; }
+  .tous a { text-decoration: none; font: 500 16px var(--title); }
+  .tous a:hover { text-decoration: underline; }
+  .moi { padding-top: 0; }
+  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 96px); align-items: center; }
+  .split .ph { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; background: var(--sand); }
+  .split img { width: 100%; height: 100%; object-fit: cover; }
+  .split p { font-size: clamp(16px, 1.4vw, 19px); max-width: 56ch; }
+  @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
+</style>

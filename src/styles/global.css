@@ -1,0 +1,36 @@
+/* Couleurs de Tanguy : 70 % clair/noir, 20 % bleus, 10 % sable */
+:root {
+  --bg: #F7F7F5;
+  --ink: #111111;
+  --blue: #263B47;
+  --slate: #6F8797;
+  --sand: #D8D0C3;
+  --mute: #55595c;
+  --line: #e2e0db;
+  --pad: max(5vw, 16px);
+  --radius: 28px;
+  --title: 'Archivo', system-ui, sans-serif;
+  --text: 'Montserrat', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 var(--text); overflow-x: clip; }
+img, video { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--title); line-height: 1; margin: 0; letter-spacing: -0.035em; }
+h2 { font-size: clamp(30px, 3.6vw, 48px); font-weight: 800; }
+h3 { font-weight: 600; }
+p { margin: 0 0 1em; }
+.band { padding: clamp(64px, 9vw, 140px) var(--pad); }
+.wrap { max-width: 1240px; margin: 0 auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 14px 32px; border-radius: 999px;
+  background: var(--blue); color: #F7F7F5; font: 500 16px var(--title);
+  text-decoration: none; border: 0; cursor: pointer; transition: background .2s;
+}
+.btn:hover { background: var(--slate); }
+.btn[disabled] { opacity: .6; cursor: wait; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--slate); outline-offset: 3px; }
