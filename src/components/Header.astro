@@ -29,8 +29,9 @@ const liens = [
     display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
     padding: 18px var(--pad);
     background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px);
-    transition: background .3s, color .3s;
+    transition: background .3s, color .3s, transform .35s ease;
   }
+  header.cache { transform: translateY(-100%); }
   header.home { position: fixed; left: 0; right: 0; }
   header.home.top { background: transparent; backdrop-filter: none; color: #fff; }
   .logo { font: 800 20px/1 var(--title); text-decoration: none; text-transform: uppercase; letter-spacing: -0.03em; }
@@ -46,10 +47,18 @@ const liens = [
 </style>
 
 <script>
-  const hd = document.getElementById('hd');
-  if (hd?.classList.contains('home')) {
-    const update = () => hd.classList.toggle('top', scrollY < innerHeight * 0.8);
-    addEventListener('scroll', update, { passive: true });
-    update();
-  }
+  const hd = document.getElementById('hd')!;
+  let dernier = scrollY;
+  const update = () => {
+    const y = scrollY;
+    if (hd.classList.contains('home')) hd.classList.toggle('top', y < innerHeight * 0.6);
+    // Se cache quand on descend, revient dès qu'on remonte
+    if (Math.abs(y - dernier) > 6) {
+      hd.classList.toggle('cache', y > dernier && y > 140 && !document.querySelector('dialog[open]'));
+      dernier = y;
+    }
+  };
+  addEventListener('scroll', update, { passive: true });
+  hd.addEventListener('focusin', () => hd.classList.remove('cache'));
+  update();
 </script>

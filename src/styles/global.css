@@ -16,6 +16,13 @@
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 var(--text); overflow-x: clip; }
+/* Fond : lignes de niveau de carte, très légères (motif généré par scripts/topo.mjs) */
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url(/topo.svg) center / 1200px repeat; opacity: .07; }
+
+/* Fondu léger entre les pages (navigateurs récents, sans effet ailleurs) */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; animation-timing-function: ease; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 img, video { max-width: 100%; display: block; }
 a { color: inherit; }
 h1, h2, h3 { font-family: var(--title); line-height: 1; margin: 0; letter-spacing: -0.035em; }
