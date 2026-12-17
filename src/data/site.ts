@@ -7,7 +7,6 @@ export const site = {
 
   nom: 'Tanguy Canton',
   metier: 'photographe - vidéaste - réalisateur',
-  // Titre de l'accueil : le mot entre <strong> passe en sans serif gras
   titreAccueil: 'Tanguy <strong>Canton</strong>',
   description:
     'Tanguy Canton, photographe, vidéaste et réalisateur sport & outdoor. Production photo et vidéo de marque et d’événements.',

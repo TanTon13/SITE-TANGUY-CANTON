@@ -1,9 +1,9 @@
 /* Couleurs de Tanguy : 70 % clair/noir, 20 % bleus, 10 % sable */
 :root {
-  --bg: #111C23;        /* fond bleu très foncé, profond */
+  --bg: #0B141A;        /* fond bleu presque noir */
   --ink: #F7F7F5;       /* texte blanc cassé */
   --blue: #263B47;
-  --deep: #0A1217;      /* bleu presque noir pour les blocs */
+  --deep: #060C10;      /* encore plus sombre pour les blocs */
   --slate: #6F8797;
   --sand: #D8D0C3;
   --mute: #B4C0C8;
@@ -11,7 +11,6 @@
   --pad: max(5vw, 16px);
   --radius: 28px;
   --title: 'Archivo', system-ui, sans-serif;
-  --serif: 'DM Serif Display', Georgia, serif;
   --text: 'Montserrat', system-ui, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
@@ -29,9 +28,8 @@ img, video { max-width: 100%; display: block; }
 a { color: inherit; }
 h1, h2, h3 { font-family: var(--title); line-height: 1; margin: 0; letter-spacing: -0.035em; }
 h2 { font-size: clamp(30px, 3.6vw, 48px); font-weight: 800; }
-/* Grands titres : police serif, et le mot-clé (entre <strong>) en sans serif gras */
-h1, h2, .titre { font-family: var(--serif); font-weight: 400 !important; letter-spacing: -0.01em !important; text-transform: none !important; }
-h1 strong, h2 strong, .titre strong { font-family: var(--title); font-weight: 800; letter-spacing: -0.045em; }
+/* Titres : une seule police (Archivo gras resserré) */
+h1 strong, h2 strong, .titre strong { font-weight: inherit; }
 h3 { font-weight: 600; }
 p { margin: 0 0 1em; }
 .band { padding: clamp(64px, 9vw, 140px) var(--pad); }

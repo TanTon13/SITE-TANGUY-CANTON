@@ -1,7 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // PAGE ABOUT : les étapes du tracé (de haut en bas).
 // 4 étapes. Exemples à remplacer par ton vrai parcours.
-// Dans les titres, le mot entre <strong>…</strong> passe en sans serif gras.
 // ─────────────────────────────────────────────────────────────
 export const etapes = [
   {

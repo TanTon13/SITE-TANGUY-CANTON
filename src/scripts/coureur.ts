@@ -32,9 +32,10 @@ export function suivreTrace(o: Options) {
     if (o.arrivee) { const [ax, ay] = versEcran(o.path.getPointAtLength(len), z, s); o.arrivee.style.left = `${ax}px`; o.arrivee.style.top = `${ay}px`; }
   };
   mesurer();
-  addEventListener('resize', mesurer);
   const dessiner = (p: number) => { if (o.trace) o.trace.style.strokeDashoffset = String(longueurEcran * (1 - p)); };
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { o.onProgress?.(1); dessiner(1); return; }
+  // « Réduire les animations » (souvent activé sur iPhone) : le coureur suit
+  // quand même le scroll, mais sans alterner ses foulées.
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let precX = 0, cumul = 0, precScroll = scrollY;
   const update = () => {
     const p = Math.min(1, Math.max(0, o.progression()));
@@ -48,11 +49,17 @@ export function suivreTrace(o: Options) {
     // une foulée tous les 22 px de scroll
     cumul += Math.abs(scrollY - precScroll);
     precScroll = scrollY;
-    if (p > 0 && p < 1) o.coureur.dataset.f = String(Math.floor(cumul / 22) % 4);
+    if (!reduit && p > 0 && p < 1) o.coureur.dataset.f = String(Math.floor(cumul / 22) % 4);
     o.coureur.style.setProperty('--x', `${x}px`);
     o.coureur.style.setProperty('--y', `${y}px`);
   };
-  addEventListener('scroll', update, { passive: true });
-  addEventListener('resize', update);
+  // Safari iOS : on regroupe les mises à jour sur l'image suivante
+  let enAttente = false;
+  const planifier = () => { if (enAttente) return; enAttente = true; requestAnimationFrame(() => { enAttente = false; update(); }); };
+  addEventListener('scroll', planifier, { passive: true });
+  document.addEventListener('scroll', planifier, { passive: true });
+  addEventListener('touchmove', planifier, { passive: true });
+  addEventListener('resize', () => { mesurer(); planifier(); });
+  addEventListener('load', () => { mesurer(); update(); });
   update();
 }

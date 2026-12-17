@@ -9,7 +9,7 @@ export const categories = [
       'Film récapitulatif',
       'Couverture photo & vidéo',
       'Contenus courts pour les réseaux sociaux',
-      'Prises de vues aériennes',
+      'Prises de vues aériennes par drone',
       'Création de contenus en direct',
     ],
   },
@@ -23,6 +23,16 @@ export const categories = [
     ],
   },
 ];
+
+// Bloc mis en avant : le drone
+export const drone = {
+  surTitre: 'En plus',
+  titre: 'Vues aériennes par drone',
+  texte:
+    'Le drone donne une autre lecture de votre événement ou de votre marque : l’ampleur d’un départ de course, un tracé en montagne, un lieu vu d’en haut, un athlète suivi en mouvement. Je l’intègre à vos reportages ou en prestation dédiée.',
+  points: ['Plans aériens pour films et réseaux sociaux', 'Photos aériennes de lieux et d’événements', 'Suivi d’athlètes en mouvement'],
+  image: '/images/tdf-paris.webp',
+};
 
 export const surMesure = {
   accroche: 'Chaque projet est <strong>différent</strong>.',
