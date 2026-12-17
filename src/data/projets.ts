@@ -126,5 +126,6 @@ export const projets: Projet[] = [
   },
 ];
 
-// Nombre de projets affichés sur l'accueil
+// Accueil : les 3 premiers projets VIDÉO de la liste (vidéo qui défile au survol)
 export const nbProjetsAccueil = 3;
+export const projetsAccueil = projets.filter((p) => p.type === 'video').slice(0, nbProjetsAccueil);

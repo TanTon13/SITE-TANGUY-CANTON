@@ -1,16 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site, mailto } from '../data/site';
-import { titreServices, categories, surMesure } from '../data/services';
+import { categories, surMesure } from '../data/services';
 import EnTete from '../components/EnTete.astro';
 ---
 <Base title="Services" description="Reportage, film récapitulatif, contenus réseaux sociaux, campagnes : prestations photo et vidéo sur mesure pour événements, marques et athlètes.">
-  <EnTete image={site.entetes.services} titre="Services" sousTitre={titreServices}>
-    <div class="cta-haut">
-      <a class="btn" href={mailto}>Parler de votre projet</a>
-      <span class="mail">{site.email}</span>
-    </div>
-  </EnTete>
+  <EnTete image={site.entetes.services} titre="Mes services" />
+  <div class="cta haut"><a class="btn" href={mailto}>Parler de votre projet</a></div>
   <section class="band">
     <div class="wrap">
 
@@ -27,15 +23,13 @@ import EnTete from '../components/EnTete.astro';
         <p class="acc">{surMesure.accroche}</p>
         <p>{surMesure.texte}</p>
         <a class="btn" href={mailto}>Parler de votre projet</a>
-        <span class="mail">{site.email}</span>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .cta-haut { margin-top: 32px; }
-  .mail { display: block; margin-top: 12px; font-size: 14px; color: var(--mute); }
+  .haut { padding: clamp(8px, 2vw, 24px) var(--pad) 0; }
   .cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); }
   .cat { border-radius: var(--radius); padding: clamp(32px, 4vw, 56px); background: var(--sand); color: #111; }
   .cat.dk { background: var(--deep); color: #F7F7F5; }

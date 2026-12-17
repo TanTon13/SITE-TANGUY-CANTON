@@ -26,12 +26,11 @@ const { projets, variante = 'mosaique' } = Astro.props;
             <div class="cap">
               <h3>{p.titre}</h3>
               <span>{p.sousTitre}</span>
-              {p.lien && <span class="ext">↗ {p.lien.reseau}</span>}
             </div>
           )}
         </div>
         {variante === 'cartes' && (
-          <p class="legende">{p.titre} <span>- {p.sousTitre}</span>{p.lien && <span> ↗</span>}</p>
+          <p class="legende">{p.titre} <span>- {p.sousTitre}</span></p>
         )}
       </Tag>
     );
@@ -54,15 +53,15 @@ const { projets, variante = 'mosaique' } = Astro.props;
   @keyframes kb { from { transform: scale(1.05) translateX(0); } to { transform: scale(1.18) translateX(-4%); } }
   .kb:hover .lay.on, .kb:focus-visible .lay.on { animation: kb 6s linear infinite alternate; }
 
-  /* Mosaïque : 4 colonnes bord à bord */
-  .mosaique { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .mosaique .media { aspect-ratio: 3 / 4; color: #fff; }
-  .cap { position: absolute; inset: 0; z-index: 2; display: grid; place-content: end start; padding: 22px; background: linear-gradient(transparent 45%, rgba(17,17,17,.75)); opacity: 0; transition: opacity .35s; }
+  /* Mosaïque : 4 colonnes espacées, on voit le fond du site entre les cases */
+  .mosaique { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 20px); max-width: 1400px; margin: 0 auto; padding: 0 var(--pad); }
+  .mosaique .media { aspect-ratio: 3 / 4; color: #fff; border-radius: 18px; }
+  /* Survol : la case fonce et le titre apparaît au centre */
+  .cap { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; text-align: center; padding: 22px; background: rgba(8, 14, 18, .62); opacity: 0; transition: opacity .35s; }
   .projet:hover .cap, .projet:focus-visible .cap { opacity: 1; }
-  .cap h3 { font-size: clamp(20px, 1.8vw, 26px); }
-  .cap span { font-size: 14px; opacity: .85; margin-top: 6px; display: block; }
-  .cap .ext { font-size: 13px; margin-top: 12px; opacity: .75; }
-  @media (hover: none) { .cap { opacity: 1; } }
+  .cap h3 { font-size: clamp(20px, 1.8vw, 26px); font-weight: 800; }
+  .cap span { font-size: 14px; opacity: .85; margin-top: 8px; display: block; }
+  @media (hover: none) { .cap { opacity: 1; background: linear-gradient(transparent 40%, rgba(8,14,18,.7)); place-content: end center; } }
   @media (max-width: 900px) { .mosaique { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
   /* Cartes de l'accueil */

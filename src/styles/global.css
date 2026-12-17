@@ -14,7 +14,8 @@
   --text: 'Montserrat', system-ui, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 var(--text); overflow-x: clip; }
 /* Fond : lignes de niveau de carte, très légères (motif généré par scripts/topo.mjs) */
 body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url(/topo.svg) center / 1200px repeat; opacity: .06; }
@@ -36,9 +37,11 @@ p { margin: 0 0 1em; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 52px; padding: 14px 32px; border-radius: 999px;
-  background: var(--sand); color: #111; font: 500 16px var(--title);
-  text-decoration: none; border: 0; cursor: pointer; transition: background .2s, transform .2s;
+  background: transparent; color: #F7F7F5; border: 1.5px solid #F7F7F5; font: 500 16px var(--title);
+  text-decoration: none; cursor: pointer; transition: background .25s, color .25s, border-color .25s;
 }
-.btn:hover { background: #F7F7F5; }
+/* Bouton en contour : au survol, léger voile blanc */
+.btn:hover { background: rgba(247, 247, 245, .1); }
+.cta { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
 .btn[disabled] { opacity: .6; cursor: wait; }
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; }

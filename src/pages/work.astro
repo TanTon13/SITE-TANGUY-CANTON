@@ -6,11 +6,12 @@ import EnTete from '../components/EnTete.astro';
 import { site } from '../data/site';
 ---
 <Base title="Work" description="Projets photo et vidéo de Tanguy Canton : événements sportifs, marques, athlètes, clips.">
-  <EnTete image={site.entetes.work} titre="Mes réalisations" sousTitre="Événements, marques, athlètes" />
+  <EnTete image={site.entetes.work} titre="Projets réalisés" />
   <div class="sep"></div>
   <Projets projets={projets} />
 </Base>
 
 <style>
-  .sep { height: clamp(24px, 4vw, 48px); }
+  .sep { height: clamp(16px, 3vw, 40px); }
+  :global(.mosaique) { margin-bottom: clamp(64px, 8vw, 120px) !important; }
 </style>

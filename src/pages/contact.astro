@@ -2,9 +2,11 @@
 import Base from '../layouts/Base.astro';
 import EnTete from '../components/EnTete.astro';
 import { site } from '../data/site';
+import Coureur from '../components/Coureur.astro';
+const crete = 'M0 100 C 60 96, 90 70, 140 74 S 210 40, 260 46 S 330 92, 380 84 S 450 18, 520 22 S 600 70, 650 66 S 720 34, 770 38 S 850 88, 890 72 S 935 36, 960 30';
 ---
 <Base title="Contact" description="Parlons de votre projet photo ou vidéo.">
-  <EnTete image={site.entetes.contact} titre="Contact" sousTitre="Parlons de votre projet." />
+  <EnTete image={site.entetes.contact} titre="Parlons de votre projet" />
   <section class="band">
     <div class="contact">
       <form id="f" novalidate>
@@ -19,6 +21,15 @@ import { site } from '../data/site';
       </form>
     </div>
   </section>
+  <!-- Ligne de crête : le coureur la parcourt pendant qu'on descend, jusqu'au drapeau -->
+  <div class="crete-zone" aria-hidden="true">
+    <svg class="crete" viewBox="0 0 1000 120" preserveAspectRatio="none">
+      <path class="base" d={crete} />
+      <path class="trace" d={crete} />
+    </svg>
+    <div class="drapeau"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2.5 3.5L17 11H6" /></svg></div>
+    <Coureur />
+  </div>
 </Base>
 
 <style>
@@ -30,9 +41,30 @@ import { site } from '../data/site';
   .btn { justify-self: center; margin-top: 8px; }
   .etat { text-align: center; color: var(--mute); min-height: 1.7em; margin: 0; }
   .etat.err { color: #F2B8B5; }
+  .crete-zone { position: relative; height: clamp(110px, 14vw, 180px); margin-top: -40px; margin-bottom: 24px; }
+  .crete { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .crete path { fill: none; stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .crete .base { stroke: var(--line); stroke-dasharray: 2 9; }
+  .crete .trace { stroke: var(--sand); }
+  .drapeau { position: absolute; left: 96%; top: 20%; width: 34px; height: 34px; margin: -32px 0 0 -7px; }
+  .drapeau svg { width: 100%; height: 100%; fill: none; stroke: var(--sand); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 </style>
 
 <script>
+  import { suivreTrace } from '../scripts/coureur';
+  const zone = document.querySelector<HTMLElement>('.crete-zone')!;
+  suivreTrace({
+    zone,
+    svg: zone.querySelector<SVGSVGElement>('svg.crete')!,
+    path: zone.querySelector<SVGPathElement>('path.base')!,
+    coureur: zone.querySelector<HTMLElement>('.coureur')!,
+    vb: { w: 1000, h: 120 },
+    // progression = avancée dans la page (arrivée au drapeau tout en bas)
+    progression: () => scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight),
+    trace: zone.querySelector<SVGPathElement>('path.trace')!,
+    arrivee: zone.querySelector<HTMLElement>('.drapeau')!,
+  });
+
   const f = document.getElementById('f') as HTMLFormElement;
   const etat = document.getElementById('etat')!;
   const btn = f.querySelector('button')!;

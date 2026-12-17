@@ -3,19 +3,21 @@ import Base from '../layouts/Base.astro';
 import { etapes } from '../data/parcours';
 import EnTete from '../components/EnTete.astro';
 import { site } from '../data/site';
+import Coureur from '../components/Coureur.astro';
+// Titre de l'en-tête : le mot entre <mark> est mis en valeur
+const titre = 'J’allie <mark>passion</mark> et travail';
 ---
 <Base title="About" description="Le parcours de Tanguy Canton, photographe et vidéaste sport & outdoor.">
-  <EnTete image={site.entetes.about} titre="Mon parcours" sousTitre="Suivez le tracé." />
+  <EnTete image={site.entetes.about} titre={titre} />
+  <div class="cta haut"><a class="btn" href="/contact">Me contacter</a></div>
   <section class="band">
     <div class="wrap">
       <div class="trail">
         <svg class="ligne" viewBox="0 0 160 1000" preserveAspectRatio="none" aria-hidden="true">
           <path class="base" d="M80 0 C 150 90, 10 160, 80 250 S 150 410, 80 500 S 10 660, 80 750 S 150 910, 80 1000" />
-          <path class="trace" pathLength="1" d="M80 0 C 150 90, 10 160, 80 250 S 150 410, 80 500 S 10 660, 80 750 S 150 910, 80 1000" />
+          <path class="trace" d="M80 0 C 150 90, 10 160, 80 250 S 150 410, 80 500 S 10 660, 80 750 S 150 910, 80 1000" />
         </svg>
-        <div class="coureur" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="14.5" cy="4" r="2.2"/><path d="M13 7.5l-3 4.5 3.5 2.5-1.5 5.5M13 7.5l3 4 3 .5M11.5 9.5L8 9l-2.5 3M10 12l-4.5 2.5"/></svg>
-        </div>
+        <Coureur />
         <ol>
           {etapes.map((e) => (
             <li class="step">
@@ -37,13 +39,8 @@ import { site } from '../data/site';
   path { fill: none; stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
   .base { stroke: var(--line); stroke-dasharray: 2 10; }
   /* Le tracé se dessine au fil du scroll */
-  .trace { stroke: var(--sand); stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p, 1)); }
+  .trace { stroke: var(--sand); }
   ol { list-style: none; margin: 0; padding: 0; }
-  .coureur { position: absolute; left: 0; top: 0; z-index: 3; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: var(--sand); box-shadow: 0 0 0 6px color-mix(in srgb, var(--sand) 25%, transparent); transform: translate(var(--x, 50%), var(--y, 0)); will-change: transform; }
-  .coureur svg { display: block; width: 26px; height: 26px; margin: 7px; fill: #111; stroke: #111; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .coureur svg path { fill: none; }
-  .coureur.gauche svg { transform: scaleX(-1); }
-  @media (prefers-reduced-motion: reduce) { .coureur { display: none; } }
   .step { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 120px minmax(0, 1fr); align-items: center; margin-bottom: clamp(48px, 7vw, 96px); }
   .dot { grid-column: 2; justify-self: center; width: 22px; height: 22px; border-radius: 50%; background: var(--sand); border: 4px solid var(--bg); box-shadow: 0 0 0 2px var(--sand); z-index: 1; }
   .ph { grid-column: 1; grid-row: 1; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--sand); }
@@ -61,33 +58,20 @@ import { site } from '../data/site';
     .step .ph, .step:nth-child(odd) .ph { grid-column: 2; grid-row: 1; }
     .step .tx, .step:nth-child(odd) .tx { grid-column: 2; grid-row: 2; text-align: left; margin-top: 16px; }
   }
+  .haut { padding: clamp(8px, 2vw, 24px) var(--pad) 0; }
   .fin { text-align: center; margin-top: 40px; }
 </style>
 
 <script>
-  // Le tracé se dessine et le petit coureur avance au fil du scroll
-  const trail = document.querySelector<HTMLElement>('.trail');
-  if (trail && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const svg = trail.querySelector('svg.ligne')!;
-    const path = trail.querySelector<SVGPathElement>('path.base')!;
-    const coureur = trail.querySelector<HTMLElement>('.coureur')!;
-    const len = path.getTotalLength();
-    let precX = 0;
-    const update = () => {
-      const r = trail.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (innerHeight * 0.6 - r.top) / r.height));
-      trail.style.setProperty('--p', String(p));
-      const pt = path.getPointAtLength(p * len);
-      const s = svg.getBoundingClientRect();
-      const x = s.left - r.left + (pt.x / 160) * s.width;
-      const y = (pt.y / 1000) * s.height;
-      if (Math.abs(x - precX) > 0.5) coureur.classList.toggle('gauche', x < precX);
-      precX = x;
-      coureur.style.setProperty('--x', `${x}px`);
-      coureur.style.setProperty('--y', `${y}px`);
-    };
-    addEventListener('scroll', update, { passive: true });
-    addEventListener('resize', update);
-    update();
-  }
+  import { suivreTrace } from '../scripts/coureur';
+  const zone = document.querySelector<HTMLElement>('.trail')!;
+  suivreTrace({
+    zone,
+    svg: zone.querySelector<SVGSVGElement>('svg.ligne')!,
+    path: zone.querySelector<SVGPathElement>('path.base')!,
+    coureur: zone.querySelector<HTMLElement>('.coureur')!,
+    vb: { w: 160, h: 1000 },
+    progression: () => { const r = zone.getBoundingClientRect(); return (innerHeight * 0.6 - r.top) / r.height; },
+    trace: zone.querySelector<SVGPathElement>('path.trace')!,
+  });
 </script>

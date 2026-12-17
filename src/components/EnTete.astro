@@ -1,23 +1,22 @@
 ---
 // En-tête de page : grande image avec le titre par-dessus.
-interface Props { image: string; titre: string; sousTitre?: string }
-const { image, titre, sousTitre } = Astro.props;
+// titre peut contenir <mark>mot</mark> pour faire ressortir un mot-clé
+interface Props { image: string; titre: string }
+const { image, titre } = Astro.props;
 ---
 <section class="entete">
   <img src={image} alt="" fetchpriority="high" />
   <div class="voile"></div>
   <div class="in">
-    <h1>{titre}</h1>
-    {sousTitre && <p>{sousTitre}</p>}
-    <slot />
+    <h1 set:html={titre} />
   </div>
 </section>
 
 <style>
   .entete { position: relative; min-height: min(72vh, 680px); display: grid; place-items: center; text-align: center; color: #fff; overflow: hidden; background: var(--deep); }
   img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .voile { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.3) 50%, color-mix(in srgb, var(--bg) 85%, transparent) 100%); }
+  .voile { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.3) 55%, var(--bg) 100%); }
   .in { position: relative; width: 100%; max-width: 1240px; margin: 0 auto; padding: 120px var(--pad) 72px; }
   h1 { font-size: clamp(32px, 4.4vw, 60px); font-weight: 800; text-transform: uppercase; letter-spacing: -0.04em; color: #fff; text-shadow: 0 2px 24px rgba(0,0,0,.35); }
-  p { margin: 14px 0 0; font: italic 500 clamp(15px, 1.4vw, 19px) var(--title); color: #fff; opacity: .92; }
+  h1 :global(mark) { color: #111; background: var(--sand); padding: 0 .14em; border-radius: 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 </style>

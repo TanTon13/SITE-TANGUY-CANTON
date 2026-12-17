@@ -2,24 +2,28 @@
 import Base from '../layouts/Base.astro';
 import Projets from '../components/Projets.astro';
 import { site } from '../data/site';
-import { projets, nbProjetsAccueil } from '../data/projets';
-const recents = projets.slice(0, nbProjetsAccueil);
+import { projetsAccueil } from '../data/projets';
+import { clients } from '../data/clients';
 ---
 <Base home>
   <section class="hero">
     {site.videoAccueil
       ? <video class="bg" src={site.videoAccueil} autoplay muted loop playsinline poster={site.photosAccueil[0]}></video>
       : site.photosAccueil.map((src, i) => <div class="sl" style={`background-image:url(${src});animation-delay:${i * 6 - 1.5}s`}></div>)}
+    <div class="fondu"></div>
     <div class="in">
       <h1>{site.nom}</h1>
       <p>{site.metier}</p>
     </div>
+    <a class="fleche" href="#projets" aria-label="Voir mes derniers projets">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg>
+    </a>
   </section>
 
-  <section class="band">
+  <section class="band" id="projets">
     <div class="wrap">
       <h2>Derniers projets</h2>
-      <Projets projets={recents} variante="cartes" />
+      <Projets projets={projetsAccueil} variante="cartes" />
       <p class="tous"><a href="/work">Voir tous les projets →</a></p>
     </div>
   </section>
@@ -27,7 +31,18 @@ const recents = projets.slice(0, nbProjetsAccueil);
   <section class="band moi">
     <div class="wrap split">
       <div class="ph"><img src={site.portrait} alt={`Portrait de ${site.nom}`} loading="lazy" /></div>
-      <div>{site.noteIntention.map((t) => <p>{t}</p>)}</div>
+      <div class="note">{site.noteIntention.map((t) => <p>{t}</p>)}</div>
+    </div>
+  </section>
+
+  <section class="band confiance">
+    <div class="wrap">
+      <h2>Ils m’ont fait confiance</h2>
+      <ul class="logos">
+        {clients.map((c) => (
+          <li>{c.logo ? <img src={c.logo} alt={c.nom} loading="lazy" /> : <span>{c.nom}</span>}</li>
+        ))}
+      </ul>
     </div>
   </section>
 </Base>
@@ -38,16 +53,31 @@ const recents = projets.slice(0, nbProjetsAccueil);
   .sl { position: absolute; inset: 0; background: center / cover; opacity: 0; animation: fade 24s infinite; filter: brightness(.6); }
   @keyframes fade { 0% { opacity: 0; } 6%, 25% { opacity: 1; } 31%, 100% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .sl { animation: none; } .sl:first-child { opacity: 1; } }
+  /* Fondu vers le fond du site en bas de la vidéo */
+  .fondu { position: absolute; left: 0; right: 0; bottom: 0; height: 38%; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg) 70%, transparent) 55%, var(--bg)); pointer-events: none; }
   .in { position: relative; padding: 0 16px; }
-  h1 { font-size: clamp(44px, 8vw, 112px); font-weight: 800; text-transform: uppercase; letter-spacing: -0.045em; }
-  .in p { margin: 14px 0 0; font: italic 500 clamp(16px, 1.8vw, 22px) var(--title); opacity: .92; }
-  .tous { margin-top: 28px; text-align: right; }
-  .tous a { text-decoration: none; font: 500 16px var(--title); }
-  .tous a:hover { text-decoration: underline; }
+  h1 { font-size: clamp(34px, 5.2vw, 76px); font-weight: 800; text-transform: uppercase; letter-spacing: -0.06em; }
+  .in p { margin: 12px 0 0; font: italic 500 clamp(15px, 1.5vw, 20px) var(--title); opacity: .92; }
+  .fleche { position: absolute; left: 50%; bottom: 28px; width: 52px; height: 52px; margin-left: -26px; display: grid; place-items: center; color: #F7F7F5; animation: rebond 2.2s ease-in-out infinite; }
+  .fleche svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .fleche:hover { color: var(--slate); }
+  @keyframes rebond { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { .fleche { animation: none; } }
+  .tous { margin-top: 36px; text-align: center; }
+  .tous a { text-decoration: none; font: 500 16px var(--title); transition: color .2s; }
+  .tous a:hover { color: var(--slate); }
   .moi { padding-top: 0; }
   .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 96px); align-items: center; }
   .split .ph { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; background: var(--sand); }
   .split img { width: 100%; height: 100%; object-fit: cover; }
-  .split p { font-size: clamp(16px, 1.4vw, 19px); max-width: 56ch; }
+  .note p { font-size: clamp(16px, 1.4vw, 19px); max-width: 56ch; margin-bottom: 2em; }
+  .note p:last-child { margin-bottom: 0; }
   @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
+  .confiance { padding-top: 0; text-align: center; }
+  .confiance h2 { font-size: clamp(24px, 2.6vw, 34px); }
+  .logos { list-style: none; margin: 40px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(28px, 5vw, 72px); }
+  .logos img { height: 44px; width: auto; opacity: .75; filter: grayscale(1) brightness(1.6); transition: opacity .2s, filter .2s; }
+  .logos img:hover { opacity: 1; filter: none; }
+  .logos span { font: 800 clamp(16px, 1.6vw, 21px) var(--title); text-transform: uppercase; letter-spacing: -0.03em; opacity: .55; transition: opacity .2s; }
+  .logos li:hover span { opacity: 1; }
 </style>

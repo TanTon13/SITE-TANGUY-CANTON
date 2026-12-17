@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // PAGE ABOUT : les étapes du tracé (de haut en bas).
-// Exemples à remplacer par ton vrai parcours.
+// 4 étapes. Exemples à remplacer par ton vrai parcours.
 // ─────────────────────────────────────────────────────────────
 export const etapes = [
   {
@@ -17,12 +17,6 @@ export const etapes = [
   },
   {
     repere: 'CP 2',
-    titre: 'Les projets étudiants',
-    texte: 'Séries documentaires, fiction, premiers montages : la vidéo entre dans le jeu.',
-    image: '/images/atelier.webp',
-  },
-  {
-    repere: 'CP 3',
     titre: 'Les premiers clients',
     texte: 'Films institutionnels pour SNCF Voyageurs, after movie Overbound, clips musicaux.',
     image: '/images/tdf-coureur.webp',
