@@ -9,7 +9,7 @@ export const categories = [
       'Film récapitulatif',
       'Couverture photo & vidéo',
       'Contenus courts pour les réseaux sociaux',
-      'Prises de vues aériennes par drone',
+      'Prises de vues aériennes',
       'Création de contenus en direct',
     ],
   },
@@ -22,17 +22,18 @@ export const categories = [
       'Campagne produit',
     ],
   },
+  {
+    titre: 'Prendre de la <strong>hauteur</strong>',
+    prestations: [
+      'Prises de vues aériennes',
+      'Révéler l’ampleur d’un lieu ou d’un événement',
+      'Suivre l’effort au plus près du terrain',
+    ],
+  },
 ];
 
-// Bloc mis en avant : le drone
-export const drone = {
-  surTitre: 'En plus',
-  titre: 'Vues aériennes par drone',
-  texte:
-    'Le drone donne une autre lecture de votre événement ou de votre marque : l’ampleur d’un départ de course, un tracé en montagne, un lieu vu d’en haut, un athlète suivi en mouvement. Je l’intègre à vos reportages ou en prestation dédiée.',
-  points: ['Plans aériens pour films et réseaux sociaux', 'Photos aériennes de lieux et d’événements', 'Suivi d’athlètes en mouvement'],
-  image: '/images/projets/tour-de-france/26.jpg',
-};
+// Bouton « guide des prix » (sans action pour l'instant, à brancher plus tard)
+export const guidePrix = 'Recevoir le guide des tarifs';
 
 export const surMesure = {
   accroche: 'Chaque projet est <strong>différent</strong>.',
