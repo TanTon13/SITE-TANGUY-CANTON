@@ -30,9 +30,9 @@ export const site = {
 
   // Images en en-tête des pages (titre par-dessus)
   entetes: {
-    about: '/images/projets/shooting-athlete/02.jpg',
-    work: '/images/projets/tour-de-france/25.jpg',
-    services: '/images/projets/coupe-du-monde-vtt-les-gets/19.jpg',
+    about: '/images/entetes/about.jpg',
+    work: '/images/entetes/work.jpg',
+    services: '/images/entetes/services.jpg',
     contact: '/images/projets/equipement-montagne/05.jpg',
   },
 
