@@ -8,7 +8,7 @@ const liens = [
 ];
 ---
 <header id="hd">
-  <a class="logo" href="/">{site.nom}</a>
+  <a class="logo" href="/" title="Retour à l’accueil" aria-label={`${site.nom}, retour à l’accueil`}>{site.nom}</a>
   <nav aria-label="Navigation principale">
     {liens.map((l) => (
       <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
@@ -32,7 +32,12 @@ const liens = [
   header > * { pointer-events: auto; }
   header { text-shadow: 0 1px 8px rgba(0,0,0,.25); }
   header.cache { transform: translateY(-110%); }
-  .logo { font: 800 20px/1 var(--title); text-decoration: none; text-transform: uppercase; letter-spacing: -0.03em; color: #F7F7F5; }
+  .logo { font: 800 20px/1 var(--title); text-decoration: none; text-transform: uppercase; letter-spacing: -0.03em; color: #F7F7F5;
+    /* Survol : un trait se dessine sous le nom pour montrer qu'il ramène à l'accueil */
+    justify-self: start; padding: 6px 0;
+    background: linear-gradient(#F7F7F5, #F7F7F5) left bottom / 0% 2px no-repeat;
+    transition: background-size .35s ease, opacity .2s, letter-spacing .35s ease; }
+  .logo:hover, .logo:focus-visible { background-size: 100% 2px; letter-spacing: 0; }
   nav { display: flex; gap: clamp(16px, 2.4vw, 36px); font-size: 15px; }
   nav a, .ct-link { text-decoration: none; padding: 10px 8px; color: rgba(247, 247, 245, .7); transition: color .2s; }
   nav a:hover, .ct-link:hover, nav a[aria-current], .ct-link[aria-current] { color: #fff; }
@@ -41,7 +46,7 @@ const liens = [
   @media (max-width: 640px) {
     /* Téléphone : logo centré en haut, menu centré dessous */
     header { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 4px; padding: 16px var(--pad) 12px; }
-    .logo { flex-basis: 100%; text-align: center; font-size: 17px; margin-bottom: 4px; }
+    .logo { flex-basis: 100%; background: none; text-align: center; font-size: 17px; margin-bottom: 4px; }
     nav { font-size: 13px; gap: 14px; }
     header { column-gap: 14px; }
     nav a { padding: 6px 6px; }
