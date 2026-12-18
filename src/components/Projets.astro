@@ -14,10 +14,9 @@ const { projets, variante = 'mosaique' } = Astro.props;
       'data-titre': p.titre,
       'data-sous-titre': p.sousTitre,
       'data-description': p.description ?? '',
-      'data-galerie': JSON.stringify(p.galerie?.length ? p.galerie : [p.couverture]),
+      'data-galerie': JSON.stringify(p.galerie?.length ? p.galerie : p.extraits?.length ? [] : [p.couverture]),
       'data-extraits': JSON.stringify(p.extraits ?? []),
-      'data-lien': p.lien ? p.lien.url : '',
-      'data-reseau': p.lien ? p.lien.reseau : '',
+      'data-liens': JSON.stringify(p.liens ?? []),
       'aria-haspopup': 'dialog',
     };
     const images = p.type === 'photo' ? [p.couverture, ...(p.photos ?? [])] : [p.couverture];
@@ -58,7 +57,7 @@ const { projets, variante = 'mosaique' } = Astro.props;
     <h3></h3><p class="meta"></p>
     <div class="extraits"></div>
     <p class="desc"></p>
-    <a class="voir" target="_blank" rel="noopener"></a>
+    <div class="liens"></div>
   </div>
 </dialog>
 
@@ -114,6 +113,8 @@ const { projets, variante = 'mosaique' } = Astro.props;
   .nav:hover { background: rgba(17,17,17,.85); }
   .prec { left: 12px; } .suiv { right: 12px; }
   .compte { position: absolute; bottom: 10px; right: 14px; font-size: 13px; color: #fff; opacity: .8; }
+  .fiche.sans-photo .vue, .fiche.sans-photo .vignettes { display: none; }
+  .fiche.sans-photo .bd { padding-top: 64px; }
   .fiche.seule .nav, .fiche.seule .compte, .fiche.seule .vignettes { display: none; }
   .vignettes { display: flex; gap: 6px; padding: 8px; overflow-x: auto; background: #0d0d0d; scrollbar-width: thin; }
   .vignettes button { flex: 0 0 auto; width: 72px; height: 54px; padding: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; background: none; cursor: pointer; opacity: .55; transition: opacity .2s, border-color .2s; }
@@ -128,9 +129,10 @@ const { projets, variante = 'mosaique' } = Astro.props;
   .extraits { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 18px; }
   .extraits:empty { display: none; }
   .extraits video { width: 100%; border-radius: 10px; background: #111; }
-  .voir { display: inline-block; margin-top: 22px; padding: 12px 22px; border-radius: 999px; background: var(--ink); color: var(--bg); text-decoration: none; font: 500 15px var(--title); transition: opacity .2s; }
+  .liens { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .liens:empty { display: none; }
+  .voir { display: inline-block; padding: 12px 22px; border-radius: 999px; background: var(--ink); color: var(--bg); text-decoration: none; font: 500 15px var(--title); transition: opacity .2s; }
   .voir:hover { opacity: .8; }
-  .voir:not([href]) { display: none; }
   .x { position: absolute; top: 12px; right: 12px; z-index: 3; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(17,17,17,.6); color: #fff; font-size: 22px; cursor: pointer; }
   @media (max-width: 640px) { .grande { height: 52vh; } .nav { width: 38px; height: 38px; font-size: 22px; } .vignettes button { width: 56px; height: 42px; } }
 </style>
@@ -171,10 +173,11 @@ const { projets, variante = 'mosaique' } = Astro.props;
     const vignettes = dlg.querySelector<HTMLElement>('.vignettes')!;
     const compte = dlg.querySelector<HTMLElement>('.compte')!;
     const extraits = dlg.querySelector<HTMLElement>('.extraits')!;
-    const voir = dlg.querySelector<HTMLAnchorElement>('.voir')!;
+    const liens = dlg.querySelector<HTMLElement>('.liens')!;
     let galerie: string[] = [];
     let idx = 0;
     const montre = (n: number) => {
+      if (!galerie.length) return;
       idx = (n + galerie.length) % galerie.length;
       grande.src = galerie[idx];
       compte.textContent = `${idx + 1} / ${galerie.length}`;
@@ -188,6 +191,7 @@ const { projets, variante = 'mosaique' } = Astro.props;
         const d = b.dataset;
         galerie = JSON.parse(d.galerie || '[]');
         dlg.classList.toggle('seule', galerie.length < 2);
+        dlg.classList.toggle('sans-photo', galerie.length === 0);
         vignettes.replaceChildren(...galerie.map((src, i) => {
           const v = document.createElement('button');
           v.type = 'button';
@@ -196,16 +200,21 @@ const { projets, variante = 'mosaique' } = Astro.props;
           v.addEventListener('click', () => montre(i));
           return v;
         }));
-        extraits.replaceChildren(...(JSON.parse(d.extraits || '[]') as string[]).map((src) => {
+        extraits.replaceChildren(...(JSON.parse(d.extraits || '[]') as string[]).map((src, i) => {
           const v = document.createElement('video');
-          Object.assign(v, { src, muted: true, loop: true, playsInline: true, autoplay: !reduit, controls: true, preload: 'metadata' });
+          Object.assign(v, { src, poster: src.replace(/\.mp4$/, '.jpg'), muted: true, loop: true, playsInline: true, autoplay: !reduit && i === 0, controls: true, preload: 'metadata' });
           return v;
         }));
         dlg.querySelector('h3')!.textContent = d.titre ?? '';
         dlg.querySelector('.meta')!.textContent = d.sousTitre ?? '';
         dlg.querySelector('.desc')!.textContent = d.description ?? '';
-        if (d.lien) { voir.href = d.lien; voir.textContent = `Voir le projet sur ${d.reseau || 'le web'} →`; }
-        else { voir.removeAttribute('href'); voir.textContent = ''; }
+        const ls = JSON.parse(d.liens || '[]') as { url: string; reseau: string }[];
+        liens.replaceChildren(...ls.map((l, i) => {
+          const a = document.createElement('a');
+          Object.assign(a, { className: 'voir', href: l.url, target: '_blank', rel: 'noopener' });
+          a.textContent = `Voir le projet sur ${l.reseau || 'le web'}${ls.length > 1 ? ` (${i + 1})` : ''} →`;
+          return a;
+        }));
         montre(0);
         dlg.showModal();
         dlg.scrollTop = 0;

@@ -11,15 +11,16 @@
 //   categorie    : 'Événements', 'Marques' ou 'Athlètes' (filtres de la page Work)
 //   couverture   : image affichée dans la mosaïque
 //   photos       : (projet photo) autres images qui défilent au survol
-//   video        : (projet vidéo) court extrait .mp4 sans son, joué en boucle au survol
+//   video        : (projet vidéo) extrait .mp4 joué sans son en boucle au survol
 //   description  : texte affiché dans la fenêtre quand on clique
 //   galerie      : (projet photo) toutes les photos affichées dans la fenêtre du projet
 //   extraits     : courts passages vidéo .mp4 (sans son) affichés dans la fenêtre du projet
-//   lien         : lien vers le projet final en ligne (YouTube, Instagram, LinkedIn...).
-//                  Affiché comme bouton dans la fenêtre. Ex. { url: 'https://...', reseau: 'YouTube' }
+//   liens        : liens vers le projet final en ligne (Instagram, YouTube...), un bouton par lien.
+//                  Ex. [{ url: 'https://...', reseau: 'Instagram' }]
 //
 // Photos : public/images/projets/<dossier>/01.jpg (2000 px) et .../mini/01.jpg (800 px).
-// Raccourcis : mini('dossier', 3) = petite image, serie('dossier', 40) = les 40 grandes images.
+// Raccourcis : mini('dossier', 3) = petite image, grandes('dossier', 3, 7) = grandes images.
+// Vidéos des projets : public/videos/projets/<nom>.mp4 (720p) et <nom>.jpg (image d'attente).
 // ─────────────────────────────────────────────────────────────
 
 // Les catégories = les sommets de la ligne de crête sur la page Work
@@ -37,150 +38,91 @@ export type Projet = {
   galerie?: string[];
   extraits?: string[];
   description?: string;
-  lien?: { url: string; reseau: string };
+  liens?: { url: string; reseau: string }[];
 };
 
 const n2 = (n: number) => String(n).padStart(2, '0');
 const mini = (dossier: string, n: number) => `/images/projets/${dossier}/mini/${n2(n)}.jpg`;
 const minis = (dossier: string, ...ns: number[]) => ns.map((n) => mini(dossier, n));
-const serie = (dossier: string, total: number) =>
-  Array.from({ length: total }, (_, i) => `/images/projets/${dossier}/${n2(i + 1)}.jpg`);
-
-const aCompleter = 'Description du projet : contexte, ce que tu as réalisé, pour qui.';
+const grandes = (dossier: string, ...ns: number[]) => ns.map((n) => `/images/projets/${dossier}/${n2(n)}.jpg`);
+const vid = (nom: string) => `/videos/projets/${nom}.mp4`;
+const insta = (url: string) => ({ url, reseau: 'Instagram' });
 
 export const projets: Projet[] = [
   {
     titre: 'Tour de France',
-    sousTitre: 'Reportage photo · Paris',
+    sousTitre: 'Couverture d’événement',
     type: 'photo',
     categorie: 'Événements',
     couverture: mini('tour-de-france', 21),
     photos: minis('tour-de-france', 19, 37, 5),
-    galerie: serie('tour-de-france', 40),
-    description: aCompleter,
+    galerie: grandes('tour-de-france', 21, 19, 37, 5, 25, 13),
+    liens: [insta('https://www.instagram.com/p/DbiPnYnDGGo/?img_index=1')],
   },
   {
-    titre: 'Technicentre Est Européen',
-    sousTitre: 'SNCF Voyageurs',
-    type: 'video',
-    categorie: 'Marques',
-    couverture: '/images/atelier.webp',
-    lien: {
-      url: 'https://www.linkedin.com/posts/technicentre-est-europ%C3%A9en_tee-technicentre-maintenance-activity-7370925487604387840-sHZ-',
-      reseau: 'LinkedIn',
-    },
-  },
-  {
-    titre: 'Coupe du monde VTT',
-    sousTitre: 'UCI World Cup MTB · Les Gets',
-    type: 'photo',
-    categorie: 'Événements',
-    couverture: mini('coupe-du-monde-vtt-les-gets', 3),
-    photos: minis('coupe-du-monde-vtt-les-gets', 6, 20, 13),
-    galerie: serie('coupe-du-monde-vtt-les-gets', 27),
-    description: aCompleter,
-  },
-  {
-    titre: 'After movie',
-    sousTitre: 'Overbound',
-    type: 'video',
-    categorie: 'Événements',
-    couverture: mini('overbound', 18),
-    lien: { url: 'https://www.instagram.com/p/Dd06aiwNCR8/', reseau: 'Instagram' },
-  },
-  {
-    titre: 'Les coureurs',
-    sousTitre: 'Overbound · reportage photo',
-    type: 'photo',
-    categorie: 'Événements',
-    couverture: mini('overbound', 27),
-    photos: minis('overbound', 26, 12, 58),
-    galerie: serie('overbound', 60),
-    description: aCompleter,
-  },
-  {
-    titre: 'Amor',
-    sousTitre: 'Casa Mano · clip',
-    type: 'video',
-    categorie: 'Marques',
-    couverture: '/images/file.webp',
-    lien: { url: 'https://www.youtube.com/watch?v=Uqkzg2FofzM', reseau: 'YouTube' },
-  },
-  {
-    titre: '10K de la Tour Eiffel',
-    sousTitre: 'SportPXL',
+    titre: '10K Tour Eiffel',
+    sousTitre: 'Photos participants',
     type: 'photo',
     categorie: 'Événements',
     couverture: mini('10k-tour-eiffel', 8),
     photos: minis('10k-tour-eiffel', 3, 6, 12),
-    galerie: serie('10k-tour-eiffel', 13),
-    description: aCompleter,
+    galerie: grandes('10k-tour-eiffel', 8, 3, 6, 12, 5, 11),
   },
   {
-    titre: 'Prévention',
-    sousTitre: 'SNCF Voyageurs',
+    titre: 'UCI MTB World Cup',
+    sousTitre: 'Couverture d’événement',
+    type: 'video',
+    categorie: 'Événements',
+    couverture: mini('coupe-du-monde-vtt-les-gets', 3),
+    video: vid('les-gets'),
+    extraits: [vid('les-gets')],
+    galerie: grandes('coupe-du-monde-vtt-les-gets', 3, 6, 20, 13, 17),
+    liens: [insta('https://www.instagram.com/p/Dcb6PlSDNwI/?img_index=1')],
+  },
+  {
+    titre: 'Shoot athlète',
+    sousTitre: 'Alexandre Korenfeld',
+    type: 'photo',
+    categorie: 'Athlètes',
+    couverture: mini('alexandre-korenfeld', 93),
+    photos: minis('alexandre-korenfeld', 83, 79, 140),
+    galerie: grandes('alexandre-korenfeld', 93, 83, 40, 79, 107, 140),
+    liens: [insta('https://www.instagram.com/p/DcykDlcDPdt/?img_index=1')],
+  },
+  {
+    titre: 'Overbound',
+    sousTitre: 'Couverture d’événement',
+    type: 'video',
+    categorie: 'Événements',
+    couverture: mini('overbound', 27),
+    video: vid('overbound'),
+    extraits: [vid('overbound')],
+    galerie: grandes('overbound', 27, 26, 18, 58, 44),
+    liens: [insta('https://www.instagram.com/p/Dd06aiwNCR8/')],
+  },
+  {
+    titre: 'La Flasque',
+    sousTitre: 'Réalisation documentaire',
     type: 'video',
     categorie: 'Marques',
-    couverture: '/images/atelier.webp',
-    description: 'Film de prévention réalisé pour le Technicentre Est Européen.',
+    couverture: '/videos/projets/ushuaia-1.jpg',
+    video: vid('ushuaia-1'),
+    extraits: [vid('ushuaia-1'), vid('ushuaia-2'), vid('ushuaia-3')],
+    liens: [{ url: 'https://www.youtube.com/@LaFlasque', reseau: 'YouTube' }],
   },
   {
     titre: 'Shooting athlète',
-    sousTitre: 'Trail · golden hour',
-    type: 'photo',
+    sousTitre: 'Photo & vidéo',
+    type: 'video',
     categorie: 'Athlètes',
     couverture: mini('shooting-athlete', 3),
-    photos: minis('shooting-athlete', 7, 10, 1),
-    galerie: serie('shooting-athlete', 13),
-    description: aCompleter,
-  },
-  {
-    titre: 'Make It Shine',
-    sousTitre: 'Clip rock',
-    type: 'video',
-    categorie: 'Marques',
-    couverture: '/images/supporter.webp',
-    description: aCompleter,
-  },
-  {
-    titre: 'Urban Trail de Lyon',
-    sousTitre: 'Photos participants',
-    type: 'photo',
-    categorie: 'Événements',
-    couverture: mini('urban-trail-lyon', 3),
-    photos: minis('urban-trail-lyon', 5, 10, 6),
-    galerie: serie('urban-trail-lyon', 16),
-    description: aCompleter,
-  },
-  {
-    titre: 'Jean',
-    sousTitre: 'Shooting athlète',
-    type: 'photo',
-    categorie: 'Athlètes',
-    couverture: mini('shooting-athlete-jean', 4),
-    photos: minis('shooting-athlete-jean', 14, 7, 13),
-    galerie: serie('shooting-athlete-jean', 15),
-    description: aCompleter,
-  },
-  {
-    titre: 'Sport en salle',
-    sousTitre: 'Reportage photo',
-    type: 'photo',
-    categorie: 'Athlètes',
-    couverture: mini('sport-en-salle', 2),
-    photos: minis('sport-en-salle', 7, 1, 5),
-    galerie: serie('sport-en-salle', 9),
-    description: aCompleter,
-  },
-  {
-    titre: 'Équipement en montagne',
-    sousTitre: 'Shooting produit',
-    type: 'photo',
-    categorie: 'Marques',
-    couverture: mini('equipement-montagne', 4),
-    photos: minis('equipement-montagne', 2, 11, 6),
-    galerie: serie('equipement-montagne', 11),
-    description: aCompleter,
+    video: vid('jean'),
+    extraits: [vid('jean')],
+    galerie: [...grandes('shooting-athlete', 3, 7, 10), ...grandes('shooting-athlete-jean', 4, 14, 7)],
+    liens: [
+      insta('https://www.instagram.com/p/DbvqyGZjA-J/?img_index=1'),
+      insta('https://www.instagram.com/p/DeR1bIujAGZ/?img_index=1'),
+    ],
   },
 ];
 
