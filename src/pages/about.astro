@@ -5,7 +5,8 @@ import EnTete from '../components/EnTete.astro';
 import { site } from '../data/site';
 import Coureur from '../components/Coureur.astro';
 // Titre de l'en-tête
-const titre = 'J’allie <strong>passion</strong> et travail';
+// Titre coupé en deux, de part et d'autre de Tanguy sur la photo
+const titre = '<span class="g">J’allie travail</span><span class="d">et passion</span>';
 ---
 <Base title="About" description="Le parcours de Tanguy Canton, photographe et vidéaste sport & outdoor.">
   <EnTete image={site.entetes.about} titre={titre} position="center 85%" />
