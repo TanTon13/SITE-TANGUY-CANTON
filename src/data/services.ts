@@ -32,6 +32,9 @@ export const categories = [
   },
 ];
 
+// Photo derrière les cases (on la devine floutée à travers)
+export const fondCases = '/images/projets/equipement-montagne/01.jpg';
+
 // Bouton « guide des prix » (sans action pour l'instant, à brancher plus tard)
 export const guidePrix = 'Recevoir le guide des tarifs';
 
