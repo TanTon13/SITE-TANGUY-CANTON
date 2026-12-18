@@ -26,8 +26,8 @@ export const categories = [
     titre: 'Prendre de la <strong>hauteur</strong>',
     prestations: [
       'Prises de vues aériennes',
-      'Révéler l’ampleur d’un lieu ou d’un événement',
-      'Suivre l’effort au plus près du terrain',
+      'Offrir un nouveau point de vue à votre histoire',
+      'Donner du relief à vos images',
     ],
   },
 ];
