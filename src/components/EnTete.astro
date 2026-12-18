@@ -28,9 +28,9 @@ const { image, titre, position = 'center' } = Astro.props;
   }
   h1 :global(strong) { font-weight: 800; }
   /* Titre en deux morceaux (.g à gauche, .d à droite) avec un espace au milieu pour la personne */
-  h1:has(:global(.g)) { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(140px, 16vw, 260px); align-items: center; transform: translateX(clamp(-36px, -2.2vw, -10px)); }
+  h1:has(:global(.g)) { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(187px, 21.3vw, 347px); align-items: center; transform: translateX(clamp(-36px, -2.2vw, -10px)); }
   h1 :global(.g), h1 :global(.d) { white-space: nowrap; }
   h1 :global(.g) { text-align: right; }
   h1 :global(.d) { text-align: left; }
-  @media (max-width: 640px) { h1:has(:global(.g)) { column-gap: 92px; font-size: 20px; } h1 :global(.g), h1 :global(.d) { white-space: normal; } }
+  @media (max-width: 640px) { h1:has(:global(.g)) { column-gap: 123px; font-size: 20px; } h1 :global(.g), h1 :global(.d) { white-space: normal; } }
 </style>
