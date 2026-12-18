@@ -10,7 +10,7 @@ export const site = {
   titreAccueil: 'Tanguy <strong>Canton</strong>',
   description:
     'Tanguy Canton, photographe, vidéaste et réalisateur sport & outdoor. Production photo et vidéo de marque et d’événements.',
-  email: 'tanguy.canton13@gmail.com',
+  email: 'canton.tanguy@gmail.com',
   instagram: 'https://www.instagram.com/tanguy.photo/',
   linkedin: 'https://www.linkedin.com/in/tanguy-canton/',
 
