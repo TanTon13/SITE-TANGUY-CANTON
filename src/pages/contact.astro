@@ -5,7 +5,7 @@ import { site } from '../data/site';
 ---
 <Base title="Contact" description="Parlons de votre projet photo ou vidéo.">
   <EnTete image={site.entetes.contact} titre="Parlons de votre <strong>projet</strong>" />
-  <section class="band">
+  <section class="band bas">
     <div class="contact">
       <form id="f" novalidate>
         <label class="sr-only" for="f-mail">Votre e-mail</label>
@@ -18,11 +18,21 @@ import { site } from '../data/site';
         <p class="etat" id="etat" role="status" aria-live="polite"></p>
       </form>
     </div>
+    <p class="coord">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <span class="sep" aria-hidden="true">-</span>
+      <a href={`tel:${site.telephone.replace(/\s/g, '')}`}>{site.telephone}</a>
+    </p>
   </section>
 </Base>
 
 <style>
   .contact { max-width: 620px; margin: 0 auto; }
+  /* Ordinateur : formulaire rapproché de l'en-tête (il remonte dans le fondu de l'image) */
+  .bas { position: relative; padding-top: 0; margin-top: clamp(-170px, -10vw, -60px); }
+  .coord { margin: clamp(56px, 6vw, 96px) 0 0; text-align: center; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 14px; color: var(--mute); }
+  .coord a { color: var(--ink); text-decoration: none; transition: opacity .2s; }
+  .coord a:hover { opacity: .7; }
   form { display: grid; gap: 16px; }
   input, textarea { font: 16px var(--text); padding: 16px 18px; border-radius: 14px; border: 1.5px solid var(--line); background: transparent; color: var(--ink); min-height: 52px; width: 100%; }
   textarea { min-height: 180px; resize: vertical; }
@@ -31,6 +41,9 @@ import { site } from '../data/site';
   .etat { text-align: center; color: var(--mute); min-height: 1.7em; margin: 0; }
   .etat.err { color: #F2B8B5; }
   @media (max-width: 640px) {
+    .bas { margin-top: 0; padding-top: 24px; }
+    .coord { flex-direction: column; align-items: center; margin-top: 40px; }
+    .coord .sep { display: none; }
     input, textarea { font-size: 15px; padding: 12px 14px; min-height: 46px; border-radius: 12px; }
     textarea { min-height: 140px; }
   }
