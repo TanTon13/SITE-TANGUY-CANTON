@@ -6,9 +6,20 @@
 import type { Projet } from '../data/projets';
 interface Props { projets: Projet[]; variante?: 'mosaique' | 'cartes' }
 const { projets, variante = 'mosaique' } = Astro.props;
+// Page Work : disposition en « nuage ». Chaque case reçoit une largeur, un décalage
+// vertical, une légère rotation et un format différents (motif répété).
+const nuage = [
+  { w: 27, dy: 0, r: -2, ar: '4 / 5' },
+  { w: 21, dy: 70, r: 1.5, ar: '3 / 4' },
+  { w: 30, dy: 18, r: -1, ar: '1 / 1' },
+  { w: 22, dy: 110, r: 2.5, ar: '3 / 4' },
+  { w: 25, dy: -30, r: 1, ar: '4 / 3' },
+  { w: 29, dy: 40, r: -2.5, ar: '4 / 5' },
+  { w: 20, dy: -10, r: 2, ar: '1 / 1' },
+];
 ---
 <div class:list={['grille', variante]}>
-  {projets.map((p) => {
+  {projets.map((p, i) => {
     const attrs = {
       type: 'button',
       'data-titre': p.titre,
@@ -21,13 +32,13 @@ const { projets, variante = 'mosaique' } = Astro.props;
     };
     const images = p.type === 'photo' ? [p.couverture, ...(p.photos ?? [])] : [p.couverture];
     return (
-      <button class:list={['projet', p.type, { kb: p.type === 'video' && !p.video }]} data-categorie={p.categorie} {...attrs}>
+      <button class:list={['projet', p.type, { kb: p.type === 'video' && !p.video }]} data-categorie={p.categorie} style={variante === 'mosaique' ? (({ w, dy, r, ar }) => `--w:${w}%;--dy:${dy}px;--r:${r}deg;--ar:${ar}`)(nuage[i % nuage.length]) : undefined} {...attrs}>
         <div class="media">
           {images.map((src, i) => (
             <img class:list={['lay', { on: i === 0 }]} src={src} alt="" loading="lazy" decoding="async" />
           ))}
           {p.type === 'video' && p.video && (
-            <video class="lay vid" src={p.video} muted loop playsinline preload="none" aria-hidden="true"></video>
+            <video class="lay vid" src={p.debutSurvol ? `${p.video}#t=${p.debutSurvol}` : p.video} muted loop playsinline preload="none" aria-hidden="true"></video>
           )}
           {variante === 'mosaique' && (
             <div class="cap">
@@ -75,15 +86,22 @@ const { projets, variante = 'mosaique' } = Astro.props;
   .kb:hover .lay.on, .kb:focus-visible .lay.on { animation: kb 6s linear infinite alternate; }
 
   /* Mosaïque : 4 colonnes espacées, on voit le fond du site entre les cases */
-  .mosaique { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 20px); max-width: 1400px; margin: 0 auto; padding: 0 var(--pad); }
-  .mosaique .media { aspect-ratio: 3 / 4; color: #fff; border-radius: 18px; }
+  /* Page Work : nuage de projets, volontairement désordonné */
+  .mosaique { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: clamp(18px, 2.6vw, 44px) clamp(14px, 2.2vw, 36px); max-width: 1400px; margin: 0 auto; padding: 0 var(--pad) 120px; }
+  .mosaique .projet { width: var(--w, 25%); margin-top: var(--dy, 0); transform: rotate(var(--r, 0deg)); transition: transform .4s ease; }
+  .mosaique .projet:hover, .mosaique .projet:focus-visible { transform: rotate(0deg) scale(1.03); z-index: 2; }
+  .mosaique .media { aspect-ratio: var(--ar, 3 / 4); color: #fff; border-radius: 18px; box-shadow: 0 14px 40px rgba(0,0,0,.18); }
   /* Survol : la case fonce et le titre apparaît au centre */
   .cap { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; text-align: center; padding: 22px; background: rgba(8, 14, 18, .62); opacity: 0; transition: opacity .35s; }
   .projet:hover .cap, .projet:focus-visible .cap { opacity: 1; }
   .cap h3 { font-size: clamp(20px, 1.8vw, 26px); font-weight: 800; }
   .cap span { font-size: 14px; opacity: .85; margin-top: 8px; display: block; }
   @media (hover: none) { .cap { opacity: 1; background: linear-gradient(transparent 40%, rgba(8,14,18,.7)); place-content: end center; } }
-  @media (max-width: 900px) { .mosaique { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) {
+    .mosaique { gap: 18px 4%; padding-bottom: 60px; }
+    .mosaique .projet { width: 46%; margin-top: 0; }
+    .mosaique .projet:nth-child(even) { margin-top: 48px; }
+  }
 
   /* Cartes de l'accueil */
   .cartes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); margin-top: 44px; }
@@ -147,21 +165,24 @@ const { projets, variante = 'mosaique' } = Astro.props;
     let timer: number | undefined;
     let i = 0;
     const start = () => {
+      if (timer || el.classList.contains('playing')) return;
       if (video) {
         video.play().then(() => el.classList.add('playing')).catch(() => {});
       } else if (el.classList.contains('photo') && photos.length > 1 && !reduit) {
         const next = () => { photos[i].classList.remove('on'); i = (i + 1) % photos.length; photos[i].classList.add('on'); };
         next();
-        timer = window.setInterval(next, 900);
+        // Une seule photo de survol : on l'affiche, sans défilement
+        timer = photos.length > 2 ? window.setInterval(next, 900) : -1;
       }
     };
     const stop = () => {
       if (video) { video.pause(); el.classList.remove('playing'); }
-      if (timer) { clearInterval(timer); timer = undefined; photos[i].classList.remove('on'); i = 0; photos[0].classList.add('on'); }
+      if (timer) { if (timer > 0) clearInterval(timer); timer = undefined; photos[i].classList.remove('on'); i = 0; photos[0].classList.add('on'); }
     };
     el.addEventListener('mouseenter', start);
     el.addEventListener('mouseleave', stop);
-    el.addEventListener('focus', start);
+    // Au clavier seulement : le focus rendu au bouton à la fermeture de la fenêtre ne relance rien
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) start(); });
     el.addEventListener('blur', stop);
   });
 

@@ -12,6 +12,7 @@
 //   couverture   : image affichée dans la mosaïque
 //   photos       : (projet photo) autres images qui défilent au survol
 //   video        : (projet vidéo) extrait .mp4 joué sans son en boucle au survol
+//   debutSurvol  : seconde à laquelle la vidéo de survol démarre (ex. 26 pour voir le milieu)
 //   description  : texte affiché dans la fenêtre quand on clique
 //   galerie      : (projet photo) toutes les photos affichées dans la fenêtre du projet
 //   extraits     : courts passages vidéo .mp4 (sans son) affichés dans la fenêtre du projet
@@ -35,6 +36,7 @@ export type Projet = {
   couverture: string;
   photos?: string[];
   video?: string;
+  debutSurvol?: number;
   galerie?: string[];
   extraits?: string[];
   description?: string;
@@ -75,6 +77,7 @@ export const projets: Projet[] = [
     categorie: 'Événements',
     couverture: mini('coupe-du-monde-vtt-les-gets', 3),
     video: vid('les-gets'),
+    debutSurvol: 26,
     extraits: [vid('les-gets')],
     galerie: grandes('coupe-du-monde-vtt-les-gets', 3, 6, 20, 13, 17),
     liens: [insta('https://www.instagram.com/p/Dcb6PlSDNwI/?img_index=1')],
@@ -84,9 +87,13 @@ export const projets: Projet[] = [
     sousTitre: 'Alexandre Korenfeld',
     type: 'photo',
     categorie: 'Athlètes',
-    couverture: mini('alexandre-korenfeld', 93),
-    photos: minis('alexandre-korenfeld', 83, 79, 140),
-    galerie: grandes('alexandre-korenfeld', 93, 83, 40, 79, 107, 140),
+    couverture: '/images/projets/alexandre-korenfeld/mini/affiche.jpg',
+    photos: ['/images/projets/alexandre-korenfeld/mini/p1089403.jpg'],
+    galerie: [
+      '/images/projets/alexandre-korenfeld/affiche.jpg',
+      '/images/projets/alexandre-korenfeld/p1089403.jpg',
+      ...grandes('alexandre-korenfeld', 93, 83, 40, 79),
+    ],
     liens: [insta('https://www.instagram.com/p/DcykDlcDPdt/?img_index=1')],
   },
   {
@@ -101,7 +108,7 @@ export const projets: Projet[] = [
     liens: [insta('https://www.instagram.com/p/Dd06aiwNCR8/')],
   },
   {
-    titre: 'La Flasque',
+    titre: 'YouTube\u00a0: La Flasque',
     sousTitre: 'Réalisation documentaire',
     type: 'video',
     categorie: 'Marques',

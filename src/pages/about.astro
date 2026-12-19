@@ -10,13 +10,12 @@ const titre = '<span class="g">J’allie travail</span><span class="d">et passio
 ---
 <Base title="About" description="Le parcours de Tanguy Canton, photographe et vidéaste sport & outdoor.">
   <EnTete image={site.entetes.about} titre={titre} position="center 85%" />
-  <div class="cta haut"><a class="btn" href="/contact">Me contacter</a></div>
   <section class="band">
     <div class="wrap">
       <div class="trail">
         <svg class="ligne" viewBox="0 0 160 1000" preserveAspectRatio="none" aria-hidden="true">
-          <path class="base" d="M80 0 C 150 90, 10 160, 80 250 S 150 410, 80 500 S 10 660, 80 750 S 150 910, 80 1000" />
-          <path class="trace" d="M80 0 C 150 90, 10 160, 80 250 S 150 410, 80 500 S 10 660, 80 750 S 150 910, 80 1000" />
+          <path class="base" d="M80 0 C 112 90, 48 160, 80 250 S 112 410, 80 500 S 48 660, 80 750 S 112 910, 80 1000" />
+          <path class="trace" d="M80 0 C 112 90, 48 160, 80 250 S 112 410, 80 500 S 48 660, 80 750 S 112 910, 80 1000" />
         </svg>
         <Coureur />
         <ol>
@@ -24,7 +23,7 @@ const titre = '<span class="g">J’allie travail</span><span class="d">et passio
             <li class="step">
               <svg class="dot" viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1.5C12 1.5 3 12.6 3 19.2a9 9 0 0 0 18 0C21 12.6 12 1.5 12 1.5z" /><path class="reflet" d="M8.2 19.6a4 4 0 0 0 2.6 3.9" /></svg>
               <div class="ph"><img src={e.image} alt="Tanguy Canton" loading="lazy" /></div>
-              <div class="tx"><div class="cp">{e.repere}</div><h2 set:html={e.titre} />{e.texte.map((t) => <p>{t}</p>)}</div>
+              <div class="tx"><h2 set:html={e.titre} />{e.texte.map((t) => <p>{t}</p>)}</div>
             </li>
           ))}
         </ol>
@@ -42,7 +41,7 @@ const titre = '<span class="g">J’allie travail</span><span class="d">et passio
   /* Le tracé se dessine au fil du scroll */
   .trace { stroke: var(--sand); }
   ol { list-style: none; margin: 0; padding: 0; }
-  .step { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 120px minmax(0, 1fr); align-items: center; margin-bottom: clamp(48px, 7vw, 96px); }
+  .step { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr); align-items: center; margin-bottom: clamp(48px, 7vw, 96px); }
   /* Goutte d'eau façon panneau de ravito, calée sur le tracé en JS */
   .dot { grid-column: 2; justify-self: center; width: 26px; height: 32px; z-index: 1; overflow: visible; }
   .dot path { fill: var(--sand); stroke: var(--bg); stroke-width: 2.4; stroke-linejoin: round; }
@@ -52,9 +51,8 @@ const titre = '<span class="g">J’allie travail</span><span class="d">et passio
   .tx { grid-column: 3; grid-row: 1; }
   .step:nth-child(odd) .ph { grid-column: 3; }
   .step:nth-child(odd) .tx { grid-column: 1; }
-  .cp { font: 600 13px var(--text); color: var(--sand); text-transform: uppercase; letter-spacing: .06em; }
   .tx h2 { font-size: clamp(24px, 2.4vw, 32px); margin: 6px 0 10px; }
-  .tx p { margin: 0 0 .9em; max-width: 46ch; }
+  .tx p { margin: 0 0 .9em; max-width: 46ch; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
   .tx p:last-child { margin-bottom: 0; }
   @media (max-width: 760px) {
     .ligne { left: 18px; width: 40px; }
@@ -63,11 +61,9 @@ const titre = '<span class="g">J’allie travail</span><span class="d">et passio
     .step .ph, .step:nth-child(odd) .ph { grid-column: 2; grid-row: 1; }
     .step .tx, .step:nth-child(odd) .tx { grid-column: 2; grid-row: 2; text-align: left; margin-top: 16px; }
   }
-  .haut { padding: clamp(8px, 2vw, 24px) var(--pad) 0; }
   @media (max-width: 640px) {
     .tx h2 { font-size: 20px; }
     .tx p { font-size: 14px; }
-    .cp { font-size: 11px; }
     .step { margin-bottom: 44px; }
     .ph { border-radius: 14px; }
     .dot { width: 20px; height: 25px; }
