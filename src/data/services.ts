@@ -24,8 +24,8 @@ export const categories = [
   },
 ];
 
-// Bouton « guide des tarifs » : ouvre la fenêtre de demande (le PDF est dans src/guide/guide-tarifs.pdf)
-export const guidePrix = 'Recevoir le guide des tarifs';
+// Bouton « guide des prestations » : ouvre la fenêtre de demande (le PDF est dans src/guide/guide-prestations.pdf)
+export const guidePrix = 'Recevoir le guide des prestations';
 
 export const surMesure = {
   accroche: 'Chaque projet est <strong>différent</strong>.',
