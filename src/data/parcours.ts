@@ -21,7 +21,7 @@ export const etapes = [
   },
   {
     texte: [
-      'Photographe et vidéaste, j’accompagne les marques, les organisateurs d’événements et les athlètes du sport et de l’outdoor : couverture d’événements, films, shootings photo et contenus pour les réseaux sociaux. De l’idée au montage final, je raconte l’effort et les émotions du terrain au plus près de l’action.',
+      'J’accompagne les marques, les organisateurs d’événements et les athlètes pour la couverture d’événements, les films, les shootings photo et les contenus pour les réseaux sociaux. De l’idée au montage final, je raconte l’effort et les émotions du terrain au plus près de l’action.',
       'Chaque projet est pour moi une nouvelle aventure, une opportunité d’exprimer ma créativité et de saisir des moments uniques. Je suis à la recherche de nouvelles perspectives et de défis qui me permettent de grandir et de m’améliorer.',
     ],
     image: '/images/about/etape-3.jpg',
