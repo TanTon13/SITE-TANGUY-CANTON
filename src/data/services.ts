@@ -24,11 +24,11 @@ export const categories = [
   },
 ];
 
-// Bouton « guide des prix » (sans action pour l'instant, à brancher plus tard)
-export const guidePrix = 'Recevoir le guide des tarifs';
+// Bouton « guide des prestations » : ouvre la fenêtre de demande (le PDF est dans src/guide/guide-prestations.pdf)
+export const guidePrix = 'Recevoir le guide des prestations';
 
 export const surMesure = {
   accroche: 'Chaque projet est <strong>différent</strong>.',
   texte:
-    'Les besoins, les formats et les contraintes varient selon votre activité et vos objectifs. Je construis donc chaque prestation sur mesure, en fonction des contenus dont vous avez réellement besoin.',
+    'Les besoins, les formats et les contraintes varient selon votre activité et vos objectifs. Je construis chaque prestation sur mesure, en fonction des contenus dont vous avez réellement besoin.',
 };
