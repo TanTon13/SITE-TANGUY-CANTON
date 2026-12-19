@@ -56,7 +56,7 @@ import EnTete from '../components/EnTete.astro';
   .apres { padding-top: clamp(40px, 5vw, 72px); }
   .cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 96px); max-width: 1120px; margin: 0 auto; }
   .cat { border-radius: var(--radius); padding: clamp(32px, 4vw, 56px); background: var(--sand); color: #111; text-align: center; box-shadow: 0 18px 44px rgba(0, 0, 0, .28); }
-  .cat.dk { background: var(--deep); color: #F7F7F5; }
+  .cat.dk { background: var(--deep); color: #F7F7F5; box-shadow: inset 0 0 0 2px rgba(247, 247, 245, .38), 0 18px 44px rgba(0, 0, 0, .28); }
   .cat h2 { text-transform: uppercase; font-size: clamp(28px, 3vw, 40px); }
   ul { list-style: none; padding: 0; margin: 28px 0 0; font: 400 clamp(17px, 1.5vw, 20px) var(--title); }
   li { padding: 10px 0; text-wrap: balance; }
@@ -121,11 +121,11 @@ import EnTete from '../components/EnTete.astro';
     etat.textContent = '';
     try {
       const res = await fetch('/api/guide', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-      if (!res.ok) throw new Error();
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).raison ?? String(res.status));
       form.hidden = true;
       ok.hidden = false;
-    } catch {
-      etat.textContent = 'L’envoi n’a pas fonctionné. Réessayez dans un instant.';
+    } catch (err) {
+      etat.textContent = `L’envoi n’a pas fonctionné. Réessayez dans un instant. (${(err as Error).message})`;
     } finally {
       btn.disabled = false;
     }

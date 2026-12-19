@@ -1,7 +1,7 @@
 // Fonction serveur (Vercel) : envoie le guide des prestations (PDF en pièce jointe)
 // au prospect, puis t'envoie une alerte avec ses coordonnées.
 import type { APIRoute } from 'astro';
-import { envoyer, esc, adresseTanguy } from '../../lib/mail';
+import { envoyer, esc, adresseTanguy, raison } from '../../lib/mail';
 // Le PDF : remplace src/guide/guide-prestations.pdf pour changer de guide.
 import guidePdf from '../../guide/guide-prestations.pdf?base64';
 
@@ -58,8 +58,8 @@ export const POST: APIRoute = async ({ request }) => {
       attachments: [{ filename: NOM_FICHIER, content: guidePdf }],
     });
   } catch (e) {
-    console.error('Envoi du guide', e);
-    return json(502, { error: 'Envoi impossible' });
+    console.error('Envoi du guide', raison(e), e);
+    return json(502, { error: 'Envoi impossible', raison: raison(e) });
   }
 
   // Alerte pour toi : une erreur ici ne doit pas gêner le prospect.

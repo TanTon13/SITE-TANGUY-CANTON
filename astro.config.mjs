@@ -27,6 +27,6 @@ const base64 = {
 export default defineConfig({
   site: 'https://tanguycanton.fr',
   output: 'static',
-  adapter: vercel(),
+  adapter: vercel({ maxDuration: 60 }),
   vite: { plugins: [base64] },
 });

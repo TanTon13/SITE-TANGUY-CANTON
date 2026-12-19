@@ -20,6 +20,16 @@ export const esc = (s: string) =>
 
 export const adresseTanguy = () => env('CONTACT_TO') ?? env('GMAIL_USER');
 
+// Raison courte d'un échec, sans donnée sensible (renvoyée au navigateur pour diagnostiquer).
+export function raison(e: unknown): string {
+  const err = e as { code?: string; responseCode?: number; message?: string };
+  if (err?.responseCode === 535 || err?.code === 'EAUTH') return 'gmail-identifiants-refuses';
+  if (err?.code === 'ETIMEDOUT' || err?.code === 'ECONNECTION' || err?.code === 'ESOCKET') return 'gmail-connexion';
+  if (err?.message?.startsWith('Resend')) return `resend-${err.message.split(' ')[1]}`;
+  if (err?.message?.startsWith('Ni Gmail')) return 'aucun-envoi-configure';
+  return 'inconnu';
+}
+
 export async function envoyer(m: Mail): Promise<void> {
   const gmailUser = env('GMAIL_USER');
   const gmailPass = env('GMAIL_APP_PASSWORD');
