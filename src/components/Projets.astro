@@ -6,17 +6,23 @@
 import type { Projet } from '../data/projets';
 interface Props { projets: Projet[]; variante?: 'mosaique' | 'cartes' }
 const { projets, variante = 'mosaique' } = Astro.props;
-// Page Work : disposition en « nuage ». Chaque case reçoit une largeur, un décalage
-// vertical, une légère rotation et un format différents (motif répété).
-const nuage = [
-  { w: 27, dy: 0, r: -2, ar: '4 / 5' },
-  { w: 21, dy: 70, r: 1.5, ar: '3 / 4' },
-  { w: 30, dy: 18, r: -1, ar: '1 / 1' },
-  { w: 22, dy: 110, r: 2.5, ar: '3 / 4' },
-  { w: 25, dy: -30, r: 1, ar: '4 / 3' },
-  { w: 29, dy: 40, r: -2.5, ar: '4 / 5' },
-  { w: 20, dy: -10, r: 2, ar: '1 / 1' },
+// Page Work : projets emboîtés façon galerie (3 colonnes, espaces fins, sans trou).
+// Motif de 7 cases sur 4 rangées, qui se répète :
+//   rangée 1 : [1 1 2]   rangée 2 : [3 4 2]   rangée 3 : [3 5 6]   rangée 4 : [7 7 6]
+// c = colonne de départ, l = nb de colonnes, r = rangée de départ, h = nb de rangées
+const motif = [
+  { c: 1, l: 2, r: 1, h: 1 },
+  { c: 3, l: 1, r: 1, h: 2 },
+  { c: 1, l: 1, r: 2, h: 2 },
+  { c: 2, l: 1, r: 2, h: 1 },
+  { c: 2, l: 1, r: 3, h: 1 },
+  { c: 3, l: 1, r: 3, h: 2 },
+  { c: 1, l: 2, r: 4, h: 1 },
 ];
+const place = (i: number) => {
+  const { c, l, r, h } = motif[i % motif.length];
+  return `--c:${c};--l:${l};--r:${r + 4 * Math.floor(i / motif.length)};--h:${h}`;
+};
 ---
 <div class:list={['grille', variante]}>
   {projets.map((p, i) => {
@@ -32,7 +38,7 @@ const nuage = [
     };
     const images = p.type === 'photo' ? [p.couverture, ...(p.photos ?? [])] : [p.couverture];
     return (
-      <button class:list={['projet', p.type, { kb: p.type === 'video' && !p.video }]} data-categorie={p.categorie} style={variante === 'mosaique' ? (({ w, dy, r, ar }) => `--w:${w}%;--dy:${dy}px;--r:${r}deg;--ar:${ar}`)(nuage[i % nuage.length]) : undefined} {...attrs}>
+      <button class:list={['projet', p.type, { kb: p.type === 'video' && !p.video }]} data-categorie={p.categorie} style={variante === 'mosaique' ? place(i) : undefined} {...attrs}>
         <div class="media">
           {images.map((src, i) => (
             <img class:list={['lay', { on: i === 0 }]} src={src} alt="" loading="lazy" decoding="async" />
@@ -85,12 +91,12 @@ const nuage = [
   @keyframes kb { from { transform: scale(1.05) translateX(0); } to { transform: scale(1.18) translateX(-4%); } }
   .kb:hover .lay.on, .kb:focus-visible .lay.on { animation: kb 6s linear infinite alternate; }
 
-  /* Mosaïque : 4 colonnes espacées, on voit le fond du site entre les cases */
-  /* Page Work : nuage de projets, volontairement désordonné */
-  .mosaique { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: clamp(18px, 2.6vw, 44px) clamp(14px, 2.2vw, 36px); max-width: 1400px; margin: 0 auto; padding: 0 var(--pad) 120px; }
-  .mosaique .projet { width: var(--w, 25%); margin-top: var(--dy, 0); transform: rotate(var(--r, 0deg)); transition: transform .4s ease; }
-  .mosaique .projet:hover, .mosaique .projet:focus-visible { transform: rotate(0deg) scale(1.03); z-index: 2; }
-  .mosaique .media { aspect-ratio: var(--ar, 3 / 4); color: #fff; border-radius: 18px; box-shadow: 0 14px 40px rgba(0,0,0,.18); }
+  /* Page Work : projets emboîtés, espaces fins */
+  .mosaique { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: clamp(160px, 23vw, 320px); gap: 8px; max-width: 1400px; margin: 0 auto; padding: 0 var(--pad) 120px; }
+  .mosaique .projet { grid-column: var(--c) / span var(--l); grid-row: var(--r) / span var(--h); }
+  .mosaique .media { height: 100%; color: #fff; border-radius: 4px; }
+  .mosaique .lay { object-position: 50% 30%; }
+  .mosaique .projet:hover .lay.on, .mosaique .projet:focus-visible .lay.on { transform: scale(1.03); }
   /* Survol : la case fonce et le titre apparaît au centre */
   .cap { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; text-align: center; padding: 22px; background: rgba(8, 14, 18, .62); opacity: 0; transition: opacity .35s; }
   .projet:hover .cap, .projet:focus-visible .cap { opacity: 1; }
@@ -98,9 +104,9 @@ const nuage = [
   .cap span { font-size: 14px; opacity: .85; margin-top: 8px; display: block; }
   @media (hover: none) { .cap { opacity: 1; background: linear-gradient(transparent 40%, rgba(8,14,18,.7)); place-content: end center; } }
   @media (max-width: 900px) {
-    .mosaique { gap: 18px 4%; padding-bottom: 60px; }
-    .mosaique .projet { width: 46%; margin-top: 0; }
-    .mosaique .projet:nth-child(even) { margin-top: 48px; }
+    .mosaique { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 46vw; gap: 6px; padding-bottom: 60px; }
+    .mosaique .projet { grid-column: auto / span 1; grid-row: auto / span 1; }
+    .mosaique .projet:nth-child(3n+1) { grid-column: 1 / -1; }
   }
 
   /* Cartes de l'accueil */
@@ -112,8 +118,6 @@ const nuage = [
   @media (max-width: 760px) { .cartes { grid-template-columns: 1fr; gap: 22px; margin-top: 24px; } .cartes .media { aspect-ratio: 4 / 3; } }
   @media (max-width: 640px) {
     .legende { font-size: 14px; margin-top: 10px; }
-    .mosaique { gap: 8px; }
-    .mosaique .media { border-radius: 12px; }
     .cap { padding: 12px; }
     .cap h3 { font-size: 15px; }
     .cap span { font-size: 11px; margin-top: 4px; }
