@@ -184,7 +184,10 @@ const nuage = [
     // Au clavier seulement : le focus rendu au bouton à la fermeture de la fenêtre ne relance rien
     el.addEventListener('focus', () => { if (el.matches(':focus-visible')) start(); });
     el.addEventListener('blur', stop);
+    // Ouverture/fermeture de la fenêtre : on coupe tout survol en cours (sinon le défilement continue seul)
+    el.addEventListener('arret-survol', stop);
   });
+  const arreterSurvols = (sauf?: Element) => document.querySelectorAll('.projet').forEach((p) => { if (p !== sauf) p.dispatchEvent(new Event('arret-survol')); });
 
   // Fenêtre du projet
   const enMini = (src: string) => src.replace(/^(\/images\/projets\/[^/]+)\/(\d+\.jpg)$/, '$1/mini/$2');
@@ -237,6 +240,7 @@ const nuage = [
           return a;
         }));
         montre(0);
+        arreterSurvols();
         dlg.showModal();
         dlg.scrollTop = 0;
       });
@@ -248,7 +252,7 @@ const nuage = [
       if (e.key === 'ArrowLeft') montre(idx - 1);
       if (e.key === 'ArrowRight') montre(idx + 1);
     });
-    dlg.addEventListener('close', () => { extraits.replaceChildren(); grande.removeAttribute('src'); });
+    dlg.addEventListener('close', () => { extraits.replaceChildren(); grande.removeAttribute('src'); arreterSurvols(); });
     dlg.querySelector('.x')!.addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   });
