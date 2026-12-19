@@ -22,9 +22,9 @@ const titre = '<span class="g">J’allie travail</span><span class="d">et passio
         <ol>
           {etapes.map((e) => (
             <li class="step">
-              <div class="dot"></div>
-              <div class="ph"><img src={e.image} alt="" loading="lazy" /></div>
-              <div class="tx"><div class="cp">{e.repere}</div><h2 set:html={e.titre} /><p>{e.texte}</p></div>
+              <svg class="dot" viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1.5C12 1.5 3 12.6 3 19.2a9 9 0 0 0 18 0C21 12.6 12 1.5 12 1.5z" /><path class="reflet" d="M8.2 19.6a4 4 0 0 0 2.6 3.9" /></svg>
+              <div class="ph"><img src={e.image} alt="Tanguy Canton" loading="lazy" /></div>
+              <div class="tx"><div class="cp">{e.repere}</div><h2 set:html={e.titre} />{e.texte.map((t) => <p>{t}</p>)}</div>
             </li>
           ))}
         </ol>
@@ -43,15 +43,19 @@ const titre = '<span class="g">J’allie travail</span><span class="d">et passio
   .trace { stroke: var(--sand); }
   ol { list-style: none; margin: 0; padding: 0; }
   .step { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 120px minmax(0, 1fr); align-items: center; margin-bottom: clamp(48px, 7vw, 96px); }
-  .dot { grid-column: 2; justify-self: center; width: 22px; height: 22px; border-radius: 50%; background: var(--sand); border: 4px solid var(--bg); box-shadow: 0 0 0 2px var(--sand); z-index: 1; }
-  .ph { grid-column: 1; grid-row: 1; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--sand); }
-  .ph img { width: 100%; height: 100%; object-fit: cover; }
+  /* Goutte d'eau façon panneau de ravito, calée sur le tracé en JS */
+  .dot { grid-column: 2; justify-self: center; width: 26px; height: 32px; z-index: 1; overflow: visible; }
+  .dot path { fill: var(--sand); stroke: var(--bg); stroke-width: 2.4; stroke-linejoin: round; }
+  .dot .reflet { fill: none; stroke: rgba(255,255,255,.75); stroke-width: 1.6; stroke-linecap: round; }
+  .ph { grid-column: 1; grid-row: 1; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--sand); }
+  .ph img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
   .tx { grid-column: 3; grid-row: 1; }
   .step:nth-child(odd) .ph { grid-column: 3; }
-  .step:nth-child(odd) .tx { grid-column: 1; text-align: right; }
+  .step:nth-child(odd) .tx { grid-column: 1; }
   .cp { font: 600 13px var(--text); color: var(--sand); text-transform: uppercase; letter-spacing: .06em; }
   .tx h2 { font-size: clamp(24px, 2.4vw, 32px); margin: 6px 0 10px; }
-  .tx p { margin: 0; max-width: 44ch; display: inline-block; }
+  .tx p { margin: 0 0 .9em; max-width: 46ch; }
+  .tx p:last-child { margin-bottom: 0; }
   @media (max-width: 760px) {
     .ligne { left: 18px; width: 40px; }
     .step { grid-template-columns: 36px minmax(0, 1fr); gap: 0 16px; }
@@ -66,7 +70,8 @@ const titre = '<span class="g">J’allie travail</span><span class="d">et passio
     .cp { font-size: 11px; }
     .step { margin-bottom: 44px; }
     .ph { border-radius: 14px; }
-    .dot { width: 16px; height: 16px; border-width: 3px; }
+    .dot { width: 20px; height: 25px; }
+    .ph { max-width: 420px; }
   }
   .fin { text-align: center; margin-top: 40px; }
 </style>
@@ -83,4 +88,25 @@ const titre = '<span class="g">J’allie travail</span><span class="d">et passio
     progression: () => { const r = zone.getBoundingClientRect(); return (innerHeight * 0.6 - r.top) / r.height; },
     trace: zone.querySelector<SVGPathElement>('path.trace')!,
   });
+
+  // Cale chaque goutte exactement sur le tracé (la courbe ondule, la colonne est droite)
+  const svgLigne = zone.querySelector<SVGSVGElement>('svg.ligne')!;
+  const chemin = zone.querySelector<SVGPathElement>('path.base')!;
+  const gouttes = [...zone.querySelectorAll<SVGSVGElement>('.dot')];
+  const caler = () => {
+    const sr = svgLigne.getBoundingClientRect();
+    if (!sr.height) return;
+    const L = chemin.getTotalLength();
+    gouttes.forEach((g) => {
+      g.style.transform = '';
+      const r = g.getBoundingClientRect();
+      const yv = ((r.top + r.height * 0.62 - sr.top) * 1000) / sr.height;
+      let a = 0, b = L;
+      for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (chemin.getPointAtLength(m).y < yv) a = m; else b = m; }
+      const x = sr.left + (chemin.getPointAtLength(a).x * sr.width) / 160;
+      g.style.transform = `translateX(${(x - (r.left + r.width / 2)).toFixed(1)}px)`;
+    });
+  };
+  new ResizeObserver(caler).observe(zone);
+  addEventListener('load', caler);
 </script>
