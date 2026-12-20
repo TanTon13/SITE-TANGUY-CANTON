@@ -49,7 +49,7 @@ export const POST: APIRoute = async ({ request }) => {
     await envoyer({
       to: email,
       replyTo: adresseTanguy(),
-      subject: 'Mon guide des prestations',
+      subject: 'Tanguy Canton - Mon guide de prestation',
       text: texte,
       html: texte
         .split('\n\n')
