@@ -63,20 +63,31 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   // Alerte pour toi : une erreur ici ne doit pas gêner le prospect.
+  // Deux essais (Resend limite le nombre d'envois par seconde).
   const toi = adresseTanguy();
+  let alerte = toi ? 'ok' : 'contact-to-manquant';
   if (toi) {
-    try {
-      await envoyer({
-        to: toi,
-        replyTo: email,
-        subject: `Guide des prestations demandé : ${qui}`,
-        text: `${qui} (${email}) vient de recevoir ton guide des prestations depuis le site.\nRéponds à ce mail pour lui écrire directement.`,
-        html: `<p><strong>${esc(qui)}</strong> (${esc(email)}) vient de recevoir ton guide des prestations depuis le site.</p><p>Réponds à ce mail pour lui écrire directement.</p>`,
-      });
-    } catch (e) {
-      console.error('Alerte guide', e);
+    const mail = {
+      to: toi,
+      replyTo: email,
+      subject: `Guide des prestations demandé : ${qui}`,
+      text: `${qui} (${email}) vient de recevoir ton guide des prestations depuis le site.\nRéponds à ce mail pour lui écrire directement.`,
+      html: `<p><strong>${esc(qui)}</strong> (${esc(email)}) vient de recevoir ton guide des prestations depuis le site.</p><p>Réponds à ce mail pour lui écrire directement.</p>`,
+    };
+    for (let essai = 1; essai <= 2; essai++) {
+      try {
+        await envoyer(mail);
+        alerte = 'ok';
+        break;
+      } catch (e) {
+        alerte = raison(e);
+        console.error(`Alerte guide (essai ${essai})`, alerte, e);
+        if (essai === 1) await new Promise((r) => setTimeout(r, 1500));
+      }
     }
+  } else {
+    console.error('CONTACT_TO manquant : pas d\'alerte envoyée');
   }
 
-  return json(200, { ok: true });
+  return json(200, { ok: true, alerte });
 };

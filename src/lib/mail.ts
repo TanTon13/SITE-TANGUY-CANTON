@@ -4,7 +4,11 @@
 // - Sinon, il part par Resend (RESEND_API_KEY, expéditeur CONTACT_FROM).
 import nodemailer from 'nodemailer';
 
-const env = (k: string): string | undefined => (import.meta.env as Record<string, string | undefined>)[k] ?? process.env[k];
+const env = (k: string): string | undefined => {
+  const v = (import.meta.env as Record<string, string | undefined>)[k] ?? process.env[k];
+  // Enlève espaces et guillemets collés par erreur dans Vercel
+  return v?.trim().replace(/^["']|["']$/g, '') || undefined;
+};
 
 export interface Mail {
   to: string;
