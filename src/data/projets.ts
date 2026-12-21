@@ -157,6 +157,16 @@ export const projets: Projet[] = [
     extraits: [vid('montagne-1'), vid('montagne-2'), vid('montagne-3')],
     galerie: grandes('equipement-montagne', 5, 1, 2, 3, 4, 6),
   },
+  {
+    titre: 'YouTube La Flasque',
+    sousTitre: 'Documentaire récit de course\u00a0: Veni Vici',
+    type: 'video',
+    categorie: 'Marques',
+    couverture: '/images/projets/veni-vici/mini/couverture.jpg',
+    video: vid('veni-vici-extrait'),
+    extraits: [vid('veni-vici-extrait'), vid('veni-vici-1'), vid('veni-vici-2'), vid('veni-vici-3'), vid('veni-vici-4')],
+    liens: [{ url: 'https://www.youtube.com/@LaFlasque', reseau: 'YouTube' }],
+  },
 ];
 
 // Accueil : les 3 premiers projets VIDÉO de la liste (vidéo qui défile au survol)
