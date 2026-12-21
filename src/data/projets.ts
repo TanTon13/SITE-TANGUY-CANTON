@@ -127,14 +127,14 @@ export const projets: Projet[] = [
       insta('https://www.instagram.com/p/DeR1bIujAGZ/?img_index=1'),
     ],
   },
-  // Case réservée : contenu à venir (Tanguy précisera titre, médias et lien)
   {
-    titre: 'Projet à venir',
-    sousTitre: 'Bientôt',
+    titre: 'Urban trail de Lyon',
+    sousTitre: 'Couverture de course',
     type: 'photo',
-    categorie: 'Marques',
-    couverture: '/images/projets/a-venir.svg',
-    galerie: [],
+    categorie: 'Événements',
+    couverture: mini('urban-trail-lyon', 16),
+    photos: minis('urban-trail-lyon', 10),
+    galerie: grandes('urban-trail-lyon', 16, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15),
   },
 ];
 
