@@ -12,7 +12,7 @@ export const site = {
     'Tanguy Canton, photographe, vidéaste et réalisateur sport & outdoor. Production photo et vidéo de marque et d’événements.',
   email: 'canton.tanguy@gmail.com',
   telephone: '+33 7 70 00 40 17',
-  instagram: 'https://www.instagram.com/tanguy.photo/',
+  instagram: 'https://www.instagram.com/tanguy.canton/',
   linkedin: 'https://www.linkedin.com/in/tanguy-canton/',
 
   // Vidéo de fond de l'accueil (sans son), dans public/videos/.
