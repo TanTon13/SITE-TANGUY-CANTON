@@ -99,6 +99,7 @@ export const projets: Projet[] = [
     categorie: 'Événements',
     couverture: mini('overbound', 27),
     video: vid('overbound'),
+    debutSurvol: 24,
     extraits: [vid('overbound')],
     galerie: grandes('overbound', 27, 26, 18, 58, 44, 12, 19, 24, 30, 31, 38, 45, 47, 53, 57),
     liens: [insta('https://www.instagram.com/p/Dd06aiwNCR8/')],
