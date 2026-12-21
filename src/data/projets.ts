@@ -57,7 +57,7 @@ export const projets: Projet[] = [
     type: 'video',
     categorie: 'Marques',
     couverture: '/images/projets/la-flasque/mini/couverture.jpg',
-    video: vid('flasque-intro'),
+    video: vid('flasque-extrait-3'),
     extraits: [vid('flasque-intro'), vid('flasque-extrait-1'), vid('flasque-extrait-2'), vid('flasque-extrait-3')],
     liens: [{ url: 'https://www.youtube.com/@LaFlasque', reseau: 'YouTube' }],
   },
