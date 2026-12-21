@@ -3,7 +3,7 @@
 // ─────────────────────────────────────────────────────────────
 export const site = {
   // true = site caché des moteurs de recherche (Google…). Passe à false le jour du lancement.
-  cache: true,
+  cache: false,
 
   nom: 'Tanguy Canton',
   metier: 'photographe - vidéaste - réalisateur',
