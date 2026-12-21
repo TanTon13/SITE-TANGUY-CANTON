@@ -41,7 +41,7 @@ export const site = {
   portrait: '/images/about/etape-3.jpg',
   noteIntention: [
     'Je suis photographe et vidéaste sport & outdoor. Ma passion pour l’image me pousse à explorer et à varier mes projets, de la vidéo à la photo sportive. J’ai toujours voulu véhiculer un message à travers mes productions et mes réalisations.',
-    'Chaque projet est pour moi une nouvelle aventure, une opportunité d’exprimer ma créativité et de saisir des moments uniques. Je suis à la recherche de nouvelles perspectives et de défis qui me permettent de grandir et de m’améliorer.',
+    'Chaque projet est pour moi une nouvelle aventure, une opportunité d’exprimer ma créativité et de saisir des moments uniques. Je suis à la recherche de nouvelles perspectives et de défis qui me permettent de grandir.',
   ],
 };
 
