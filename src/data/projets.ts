@@ -136,6 +136,15 @@ export const projets: Projet[] = [
     photos: minis('urban-trail-lyon', 10),
     galerie: grandes('urban-trail-lyon', 16, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15),
   },
+  {
+    titre: 'Shoot Crossfit',
+    sousTitre: 'chez Airtime Training',
+    type: 'photo',
+    categorie: 'Marques',
+    couverture: mini('sport-en-salle', 29),
+    photos: minis('sport-en-salle', 26),
+    galerie: grandes('sport-en-salle', 29, 26, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27, 28),
+  },
 ];
 
 // Accueil : les 3 premiers projets VIDÉO de la liste (vidéo qui défile au survol)
