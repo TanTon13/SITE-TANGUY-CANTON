@@ -83,8 +83,8 @@ export const projets: Projet[] = [
     liens: [insta('https://www.instagram.com/p/Dcb6PlSDNwI/?img_index=1')],
   },
   {
-    titre: 'Shoot athlète',
-    sousTitre: 'Alexandre Korenfeld',
+    titre: 'Training à Montmartre',
+    sousTitre: 'Avec Alexandre Korenfeld',
     type: 'photo',
     categorie: 'Athlètes',
     couverture: '/images/projets/alexandre-korenfeld/mini/affiche.jpg',
