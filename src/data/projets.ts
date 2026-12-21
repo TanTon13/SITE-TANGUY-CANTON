@@ -52,8 +52,8 @@ const insta = (url: string) => ({ url, reseau: 'Instagram' });
 
 export const projets: Projet[] = [
   {
-    titre: 'YouTube\u00a0: La Flasque',
-    sousTitre: 'Réalisation documentaire',
+    titre: 'YouTube La Flasque',
+    sousTitre: 'Documentaire récit de course\u00a0: Ushuaia by UTMB',
     type: 'video',
     categorie: 'Marques',
     couverture: '/images/projets/la-flasque/mini/couverture.jpg',
