@@ -40,8 +40,9 @@ export const site = {
   // Photo de toi sur l'accueil (la même que la 3e étape de la page About)
   portrait: '/images/about/etape-3.jpg',
   noteIntention: [
-    'Je suis photographe et vidéaste sport & outdoor. Ma passion pour l’image me pousse à explorer et à varier mes projets, de la vidéo à la photo sportive. J’ai toujours voulu véhiculer un message à travers mes productions et mes réalisations.',
-    'Chaque projet est pour moi une nouvelle aventure, une opportunité d’exprimer ma créativité et de saisir des moments uniques. Je suis à la recherche de nouvelles perspectives et de défis qui me permettent de grandir.',
+    'Je suis photographe et vidéaste sport & outdoor. Ma passion pour l’image me pousse à explorer et à varier mes projets, de la vidéo à la photo sportive.',
+    'À travers mes réalisations, je raconte les histoires que les événements, les marques et les personnes ont à transmettre. Chaque production visuelle a un message à véhiculer. Je le mets en lumière à travers mon travail.',
+    'Créons ensemble des contenus authentiques adaptés à vos besoins pour votre communication.',
   ],
 };
 
