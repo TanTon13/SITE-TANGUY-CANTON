@@ -29,7 +29,7 @@ import { site } from '../data/site';
 <style>
   .contact { max-width: 620px; margin: 0 auto; }
   /* Ordinateur : formulaire rapproché de l'en-tête (il remonte dans le fondu de l'image) */
-  .bas { position: relative; padding-top: 0; margin-top: clamp(-110px, -6.5vw, -40px); }
+  .bas { position: relative; padding-top: clamp(40px, 5vw, 80px); margin-top: 0; }
   .coord { margin: clamp(56px, 6vw, 96px) 0 0; text-align: center; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 14px; color: var(--mute); }
   .coord a { color: var(--ink); text-decoration: none; transition: opacity .2s; }
   .coord a:hover { opacity: .7; }
@@ -41,7 +41,7 @@ import { site } from '../data/site';
   .etat { text-align: center; color: var(--mute); min-height: 1.7em; margin: 0; }
   .etat.err { color: #F2B8B5; }
   @media (max-width: 640px) {
-    .bas { margin-top: 0; padding-top: 24px; }
+    .bas { margin-top: 0; padding-top: 40px; }
     .coord { flex-direction: column; align-items: center; margin-top: 40px; }
     .coord .sep { display: none; }
     input, textarea { font-size: 15px; padding: 12px 14px; min-height: 46px; border-radius: 12px; }
