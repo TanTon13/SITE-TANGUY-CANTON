@@ -28,7 +28,7 @@ export const categories = [
 export const guidePrix = 'Recevoir le guide des prestations';
 
 export const surMesure = {
-  accroche: 'Chaque projet est <strong>différent</strong>.',
+  accroche: 'Votre projet est <strong>unique</strong>.',
   texte:
-    'Les besoins, les formats et les contraintes varient selon votre activité et vos objectifs. Je construis chaque prestation sur mesure, en fonction des contenus dont vous avez réellement besoin.',
+    'Je construis chaque prestation sur mesure, en fonction des contenus dont vous avez réellement besoin.',
 };
