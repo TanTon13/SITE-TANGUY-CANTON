@@ -120,6 +120,7 @@ export const projets: Projet[] = [
     categorie: 'Athlètes',
     couverture: mini('shooting-athlete', 2),
     video: vid('jean'),
+    debutSurvol: 2,
     extraits: [vid('jean')],
     galerie: [...grandes('shooting-athlete', 2, 3, 7, 10, 1, 4), ...grandes('shooting-athlete-jean', 4, 3, 7, 8, 14, 15)],
     liens: [
