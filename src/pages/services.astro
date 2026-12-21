@@ -65,6 +65,8 @@ import EnTete from '../components/EnTete.astro';
   @media (max-width: 820px) { .cats { grid-template-columns: 1fr; gap: 22px; } }
   .custom { max-width: 820px; margin: clamp(40px, 5vw, 80px) auto 0; text-align: center; }
   .custom p { font-size: clamp(17px, 1.6vw, 21px); }
+  /* Texte du bas justifié, dernière ligne centrée */
+  .custom p:not(.acc) { text-align: justify; text-align-last: center; hyphens: auto; -webkit-hyphens: auto; }
   .custom .acc { font: 800 clamp(26px, 3vw, 38px)/1.1 var(--title); letter-spacing: -0.035em; margin-bottom: 24px; }
   .custom .btn { margin-top: 24px; }
   /* Fenêtre du guide */

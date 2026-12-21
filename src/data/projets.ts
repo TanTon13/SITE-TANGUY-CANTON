@@ -114,7 +114,7 @@ export const projets: Projet[] = [
     liens: [{ url: 'https://www.youtube.com/@LaFlasque', reseau: 'YouTube' }],
   },
   {
-    titre: 'Shooting athlète',
+    titre: 'Shoot athlète',
     sousTitre: 'Photo & vidéo',
     type: 'video',
     categorie: 'Athlètes',
@@ -126,6 +126,15 @@ export const projets: Projet[] = [
       insta('https://www.instagram.com/p/DbvqyGZjA-J/?img_index=1'),
       insta('https://www.instagram.com/p/DeR1bIujAGZ/?img_index=1'),
     ],
+  },
+  // Case réservée : contenu à venir (Tanguy précisera titre, médias et lien)
+  {
+    titre: 'Projet à venir',
+    sousTitre: 'Bientôt',
+    type: 'photo',
+    categorie: 'Marques',
+    couverture: '/images/projets/a-venir.svg',
+    galerie: [],
   },
 ];
 
