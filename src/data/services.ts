@@ -30,5 +30,5 @@ export const guidePrix = 'Recevoir le guide des prestations';
 export const surMesure = {
   accroche: 'Votre projet est <strong>unique</strong>.',
   texte:
-    'Je construis chaque prestation sur mesure, en fonction des contenus dont vous avez réellement besoin.',
+    'Les besoins, les formats et les contraintes varient selon votre activité et vos objectifs. Je construis chaque prestation sur mesure, en fonction des visuels dont vous avez réellement besoin.',
 };
