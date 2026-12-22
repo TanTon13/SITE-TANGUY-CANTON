@@ -130,6 +130,10 @@ const place = (i: number) => {
   .cartes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); margin-top: 44px; }
   .cartes .media { aspect-ratio: 4 / 5; border-radius: var(--radius); background: var(--sand); }
   .cartes .projet:hover .lay.on { transform: scale(1.04); }
+  /* Accueil : les cartes apparaissent en fondu une par une, de gauche à droite */
+  .cartes.anim .projet { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; transition-delay: calc(var(--n) * 220ms); }
+  .cartes.anim:not(.vu) .projet { transition: none; }
+  .cartes.anim.vu .projet { opacity: 1; transform: none; }
   .legende { margin: 14px 0 0; font: 500 17px var(--title); }
   .legende span { color: var(--mute); font-weight: 400; }
   @media (max-width: 760px) { .cartes { grid-template-columns: 1fr; gap: 22px; margin-top: 24px; } .cartes .media { aspect-ratio: 4 / 3; } }
@@ -177,6 +181,15 @@ const place = (i: number) => {
 </style>
 
 <script>
+  // Accueil : déclenche l'apparition des cartes quand elles arrivent à l'écran
+  document.querySelectorAll<HTMLElement>('.cartes').forEach((g) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    g.querySelectorAll<HTMLElement>('.projet').forEach((b, n) => b.style.setProperty('--n', String(n)));
+    g.classList.add('anim');
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { g.classList.add('vu'); io.disconnect(); } }, { threshold: 0.2 });
+    io.observe(g);
+  });
+
   const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Survol

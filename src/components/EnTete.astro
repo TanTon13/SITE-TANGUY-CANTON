@@ -16,7 +16,7 @@ const { image, titre, position = 'center' } = Astro.props;
 <style>
   .entete { position: relative; min-height: min(72vh, 680px); display: grid; place-items: center; text-align: center; color: #fff; overflow: hidden; }
   /* Fondu transparent vers le bas : l'image s'efface et laisse voir le fond du site */
-  img, .voile { -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent 100%); mask-image: linear-gradient(180deg, #000 40%, transparent 100%); }
+  img, .voile { -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
   img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .voile { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.3) 100%); }
   .in { position: relative; width: 100%; max-width: 1240px; margin: 0 auto; padding: 120px var(--pad) 72px; }

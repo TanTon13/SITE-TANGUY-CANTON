@@ -1,12 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, mailto } from '../data/site';
+import { site } from '../data/site';
 import { categories, surMesure, guidePrix } from '../data/services';
 import EnTete from '../components/EnTete.astro';
 ---
 <Base title="Services" description="Reportage, film récapitulatif, contenus réseaux sociaux, campagnes : prestations photo et vidéo sur mesure pour événements, marques et athlètes.">
   <EnTete image={site.entetes.services} titre="<strong>Services</strong>" />
-  <div class="cta haut"><a class="btn" href={mailto}>Parler de votre projet</a></div>
+  <div class="cta haut"><a class="btn" href="/contact">Parlons de votre projet</a></div>
   <section class="vitrine">
     <div class="wrap">
       <div class="cats">
