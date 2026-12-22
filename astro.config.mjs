@@ -27,6 +27,8 @@ const base64 = {
 export default defineConfig({
   site: 'https://tanguycanton.fr',
   output: 'static',
+  // Les adresses de l'ancien site en plusieurs pages mènent à la bonne section
+  redirects: { '/about': '/#about', '/work': '/#work', '/services': '/#services', '/contact': '/#contact' },
   adapter: vercel({ maxDuration: 60 }),
   vite: { plugins: [base64] },
 });

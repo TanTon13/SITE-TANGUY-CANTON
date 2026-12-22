@@ -7,5 +7,6 @@ export const clients = [
   { nom: 'SNCF Voyageurs', logo: '' },
   { nom: 'Overbound', logo: '' },
   { nom: 'Sportpxl', logo: '' },
+  { nom: 'FEC', logo: '' },
   { nom: '10K Tour Eiffel · Saucony', logo: '' },
 ];

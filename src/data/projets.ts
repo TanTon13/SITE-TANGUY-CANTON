@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-// TES PROJETS (page Work + 3 premiers sur l'accueil)
+// TES PROJETS (section Work)
 //
 // L'ordre ici = l'ordre sur le site. Mets les plus récents en haut.
 // Les images vont dans public/images/, les vidéos dans public/videos/.
@@ -168,7 +168,3 @@ export const projets: Projet[] = [
     liens: [{ url: 'https://www.youtube.com/@LaFlasque', reseau: 'YouTube' }],
   },
 ];
-
-// Accueil : les 3 premiers projets VIDÉO de la liste (vidéo qui défile au survol)
-export const nbProjetsAccueil = 3;
-export const projetsAccueil = projets.filter((p) => p.type === 'video').slice(0, nbProjetsAccueil);

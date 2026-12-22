@@ -40,7 +40,7 @@ const place = (i: number) => {
   return `--c:${c};--l:${l};--r:${r + 6 * Math.floor(i / motif.length)};--h:${h}`;
 };
 ---
-<div class:list={['grille', variante]}>
+<div class:list={['grille', variante]} style={variante === 'cartes' ? `--cols:${Math.min(projets.length, 3)}` : undefined}>
   {projets.map((p, i) => {
     const attrs = {
       type: 'button',
@@ -57,20 +57,20 @@ const place = (i: number) => {
       <button class:list={['projet', p.type, { kb: p.type === 'video' && !p.video }]} data-categorie={p.categorie} style={variante === 'mosaique' ? place(i) : undefined} data-f={variante === 'mosaique' ? caseDe(i).f : undefined} data-seul={variante === 'mosaique' && i === dernierPortraitSeul ? '' : undefined} {...attrs}>
         <div class="media">
           {images.map((src, i) => (
-            <img class:list={['lay', { on: i === 0 }]} src={src} alt="" loading="lazy" decoding="async" />
+            <img class:list={['lay', { on: i === 0 }]} src={src} alt={i === 0 ? `${p.titre}, ${p.sousTitre} : ${p.type === 'video' ? 'film' : 'photo'} de sport par Tanguy Canton` : ''} loading="lazy" decoding="async" />
           ))}
           {p.type === 'video' && p.video && (
             <video class="lay vid" src={p.debutSurvol ? `${p.video}#t=${p.debutSurvol}` : p.video} muted loop playsinline preload="none" aria-hidden="true"></video>
           )}
           {variante === 'mosaique' && (
-            <div class="cap">
+            <div class="cap" aria-hidden="true">
               <h3>{p.titre}</h3>
               <span>{p.sousTitre}</span>
             </div>
           )}
         </div>
         {variante === 'cartes' && (
-          <p class="legende">{p.titre} <span>- {p.sousTitre}</span></p>
+          <p class="legende" aria-hidden="true">{p.titre} <span>- {p.sousTitre}</span></p>
         )}
       </button>
     );
@@ -127,7 +127,7 @@ const place = (i: number) => {
   }
 
   /* Cartes de l'accueil */
-  .cartes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); margin-top: 44px; }
+  .cartes { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); margin-top: 44px; }
   .cartes .media { aspect-ratio: 4 / 5; border-radius: var(--radius); background: var(--sand); }
   .cartes .projet:hover .lay.on { transform: scale(1.04); }
   /* Accueil : les cartes apparaissent en fondu une par une, de gauche à droite */

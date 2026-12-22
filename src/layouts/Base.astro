@@ -9,10 +9,11 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 
-interface Props { title?: string; description?: string }
-const { title, description = site.description } = Astro.props;
-const fullTitle = title ? `${title} · ${site.nom}` : `${site.nom} · ${site.metier}`;
-const ogImage = new URL(site.photosAccueil[0], Astro.site).href;
+interface Props { title?: string; description?: string; image?: string; donnees?: object }
+// donnees : informations structurées pour Google (schema.org)
+const { title, description = site.description, image = site.photosAccueil[0], donnees } = Astro.props;
+const fullTitle = title ? `${title} · ${site.nom}` : `${site.titreGoogle} · ${site.nom}`;
+const ogImage = new URL(image, Astro.site).href;
 ---
 <!doctype html>
 <html lang="fr">
@@ -29,10 +30,27 @@ const ogImage = new URL(site.photosAccueil[0], Astro.site).href;
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content="fr_FR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {donnees && <script is:inline type="application/ld+json" set:html={JSON.stringify(donnees).replace(/</g, '\\u003c')} />}
+    <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
   <body>
     <Header />
     <main><slot /></main>
     <Footer />
+    <script>
+      // Apparitions au défilement (éléments avec data-app)
+      const cibles = document.querySelectorAll<HTMLElement>('[data-app]');
+      if (!('IntersectionObserver' in window)) cibles.forEach((e) => e.classList.add('vu'));
+      else {
+        const io = new IntersectionObserver((es) => es.forEach((e) => {
+          // Déjà dépassé (lien vers une ancre, retour arrière) : visible aussi
+          if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+          e.target.classList.add('vu');
+          io.unobserve(e.target);
+        }), { rootMargin: '0px 0px -10% 0px' });
+        cibles.forEach((e) => io.observe(e));
+      }
+    </script>
   </body>
 </html>

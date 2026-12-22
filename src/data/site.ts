@@ -7,9 +7,12 @@ export const site = {
 
   nom: 'Tanguy Canton',
   metier: 'photographe - vidéaste - réalisateur',
+  ville: 'Paris',
+  // Titre de l'accueil dans Google
+  titreGoogle: 'Photographe et vidéaste sport à Paris',
   titreAccueil: 'Tanguy <strong>Canton</strong>',
   description:
-    'Tanguy Canton, photographe, vidéaste et réalisateur sport & outdoor. Production photo et vidéo de marque et d’événements.',
+    'Tanguy Canton, photographe et vidéaste sport à Paris. After movie, film de sport, photo sport et image de marque pour événements, marques et athlètes.',
   email: 'canton.tanguy@gmail.com',
   telephone: '+33 7 70 00 40 17',
   instagram: 'https://www.instagram.com/tanguy.canton/',
@@ -19,9 +22,9 @@ export const site = {
   // videoAccueilMobile : version plus légère chargée sur les petits écrans.
   // posterAccueil : image affichée pendant le chargement de la vidéo.
   // Laisse videoAccueil à '' pour afficher le diaporama de photos ci-dessous.
-  videoAccueil: '/videos/fond-accueil-v5-1080.mp4',
-  videoAccueilMobile: '/videos/fond-accueil-v5-720.mp4',
-  posterAccueil: '/videos/fond-accueil-v5-poster.jpg',
+  videoAccueil: '/videos/fond-accueil-v6-1080.mp4',
+  videoAccueilMobile: '/videos/fond-accueil-v6-720.mp4',
+  posterAccueil: '/videos/fond-accueil-v6-poster.jpg',
   photosAccueil: [
     '/images/projets/tour-de-france/25.jpg',
     '/images/projets/coupe-du-monde-vtt-les-gets/19.jpg',
@@ -29,11 +32,9 @@ export const site = {
     '/images/projets/equipement-montagne/05.jpg',
   ],
 
-  // Images en en-tête des pages (titre par-dessus)
+  // Grandes images des sections (titre par-dessus)
   entetes: {
     about: '/images/entetes/about.jpg',
-    work: '/images/entetes/work.jpg',
-    services: '/images/entetes/services.jpg',
     contact: '/images/projets/equipement-montagne/05.jpg',
   },
 
@@ -46,4 +47,7 @@ export const site = {
   ],
 };
 
+// Liens directs, calculés à partir du numéro ci-dessus
+export const tel = `tel:${site.telephone.replace(/\s/g, '')}`;
+export const whatsapp = `https://wa.me/${site.telephone.replace(/\D/g, '')}?text=${encodeURIComponent('Bonjour Tanguy, je vous écris depuis votre site pour un projet photo / vidéo.')}`;
 export const mailto = `mailto:${site.email}?subject=${encodeURIComponent('Projet photo / vidéo')}`;

@@ -1,30 +1,30 @@
 ---
-import Base from '../layouts/Base.astro';
-import EnTete from '../components/EnTete.astro';
-import { site } from '../data/site';
+// Section contact : formulaire et coordonnées
+import EnTete from './EnTete.astro';
+import { site, tel, whatsapp } from '../data/site';
 ---
-<Base title="Contact" description="Parlons de votre projet photo ou vidéo.">
-  <EnTete image={site.entetes.contact} titre="Parlons de votre <strong>projet</strong>" />
-  <section class="band bas">
-    <div class="contact">
-      <form id="f" novalidate>
-        <label class="sr-only" for="f-mail">Votre e-mail</label>
-        <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="Votre e-mail" required maxlength="200" />
-        <label class="sr-only" for="f-msg">Votre message</label>
-        <textarea id="f-msg" name="message" placeholder="Votre message" required maxlength="5000"></textarea>
-        <!-- Champ piège anti-robots, invisible pour les humains -->
-        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <button class="btn" type="submit">Envoyer</button>
-        <p class="etat" id="etat" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-    <p class="coord">
-      <a href={`mailto:${site.email}`}>{site.email}</a>
-      <span class="sep" aria-hidden="true">-</span>
-      <a href={`tel:${site.telephone.replace(/\s/g, '')}`}>{site.telephone}</a>
-    </p>
-  </section>
-</Base>
+<EnTete id="contact" image={site.entetes.contact} titre="Parlons de votre <strong>projet</strong>" />
+<section class="band bas">
+  <div class="contact" data-app>
+    <form id="f" novalidate>
+      <label class="sr-only" for="f-mail">Votre e-mail</label>
+      <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="Votre e-mail" required maxlength="200" />
+      <label class="sr-only" for="f-msg">Votre message</label>
+      <textarea id="f-msg" name="message" placeholder="Votre message" required maxlength="5000"></textarea>
+      <!-- Champ piège anti-robots, invisible pour les humains -->
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button class="btn plein" type="submit">Envoyer</button>
+      <p class="etat" id="etat" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <p class="coord">
+    <a href={`mailto:${site.email}`}>{site.email}</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a href={tel}>{site.telephone}</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a href={whatsapp} target="_blank" rel="noopener">WhatsApp</a>
+  </p>
+</section>
 
 <style>
   .contact { max-width: 620px; margin: 0 auto; }

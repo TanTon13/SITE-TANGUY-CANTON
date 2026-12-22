@@ -1,0 +1,80 @@
+---
+// Bouton « guide des prestations » et sa fenêtre de demande
+import { guidePrix } from '../data/services';
+---
+<button class="btn" type="button" id="guide-ouvrir" aria-haspopup="dialog">{guidePrix}</button>
+
+<!-- Fenêtre « guide des prestations » : un clic en dehors la ferme -->
+<dialog id="guide" aria-labelledby="guide-titre">
+  <div class="bulle">
+    <form id="guide-form" novalidate>
+      <p class="g-titre" id="guide-titre">{guidePrix}</p>
+      <label class="sr-only" for="g-prenom">Prénom</label>
+      <input id="g-prenom" name="prenom" autocomplete="given-name" placeholder="Prénom" required maxlength="80" />
+      <label class="sr-only" for="g-nom">Nom</label>
+      <input id="g-nom" name="nom" autocomplete="family-name" placeholder="Nom" required maxlength="80" />
+      <label class="sr-only" for="g-mail">E-mail</label>
+      <input id="g-mail" name="email" type="email" autocomplete="email" placeholder="E-mail" required maxlength="200" />
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button class="btn" type="submit">Recevoir le guide</button>
+      <p class="g-etat" id="guide-etat" role="status" aria-live="polite"></p>
+    </form>
+    <p class="g-ok" id="guide-ok" role="status" hidden>Un mail vient de vous être envoyé contenant le guide.</p>
+  </div>
+</dialog>
+
+<style>
+  /* Fenêtre du guide */
+  dialog { padding: 0; border: 0; background: transparent; color: #F7F7F5; max-width: calc(100vw - 32px); }
+  dialog::backdrop { background: rgba(6, 12, 16, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  dialog[open] { animation: apparait .25s ease; }
+  @keyframes apparait { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+  .bulle { width: min(460px, calc(100vw - 32px)); background: var(--deep); border-radius: var(--radius); padding: clamp(28px, 4vw, 44px); box-shadow: inset 0 0 0 1px rgba(247, 247, 245, .14), 0 30px 80px rgba(0, 0, 0, .5); }
+  .bulle form { display: grid; gap: 14px; }
+  .bulle [hidden] { display: none; }
+  .g-titre { font: 800 clamp(20px, 2vw, 26px)/1.15 var(--title); letter-spacing: -0.03em; text-transform: uppercase; text-align: center; margin: 0 0 8px; }
+  .bulle input { font: 16px var(--text); padding: 14px 18px; border-radius: 14px; border: 1.5px solid rgba(247, 247, 245, .28); background: transparent; color: #F7F7F5; min-height: 50px; width: 100%; }
+  .bulle input::placeholder { color: rgba(247, 247, 245, .55); }
+  .bulle .btn { justify-self: center; margin-top: 6px; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .g-etat { text-align: center; min-height: 1.5em; margin: 0; font-size: 14px; color: #F2B8B5; }
+  .g-ok { margin: 0; padding: 8px 0; text-align: center; font: 600 clamp(17px, 1.6vw, 20px)/1.4 var(--text); color: #7FD69B; }
+  .g-ok::before { content: '✓'; display: block; width: 52px; height: 52px; line-height: 52px; margin: 0 auto 16px; border-radius: 50%; background: rgba(127, 214, 155, .14); font-size: 26px; }
+</style>
+
+<script>
+  const dlg = document.getElementById('guide') as HTMLDialogElement;
+  const form = document.getElementById('guide-form') as HTMLFormElement;
+  const ok = document.getElementById('guide-ok')!;
+  const etat = document.getElementById('guide-etat')!;
+  const btn = form.querySelector('button')!;
+
+  document.getElementById('guide-ouvrir')!.addEventListener('click', () => {
+    // Réouverture après un envoi : on repart d'un formulaire vide
+    if (!ok.hidden) { ok.hidden = true; form.hidden = false; form.reset(); }
+    etat.textContent = '';
+    dlg.showModal();
+  });
+
+  // Clic en dehors de la bulle = retour à la page
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    if (!data.prenom?.trim() || !data.nom?.trim()) { etat.textContent = 'Indiquez votre prénom et votre nom.'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email ?? '')) { etat.textContent = 'Indiquez une adresse e-mail valide.'; return; }
+    btn.disabled = true;
+    etat.textContent = '';
+    try {
+      const res = await fetch('/api/guide', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).raison ?? String(res.status));
+      form.hidden = true;
+      ok.hidden = false;
+    } catch (err) {
+      etat.textContent = `L’envoi n’a pas fonctionné. Réessayez dans un instant. (${(err as Error).message})`;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>

@@ -3,6 +3,8 @@
 Site pro de Tanguy Canton, photographe - vidéaste - réalisateur.
 Fait avec [Astro](https://astro.build), hébergé sur Vercel, formulaire de contact envoyé avec Resend.
 
+Tout le site tient sur une seule page (`src/pages/index.astro`), qui assemble les sections de `src/components/` : Services, Projets, Parcours (about) et Contact.
+
 ## Modifier le contenu (sans toucher au design)
 
 Tout le texte et les projets sont dans `src/data/` :
@@ -10,9 +12,9 @@ Tout le texte et les projets sont dans `src/data/` :
 | Fichier | Ce qu'il contient |
 | --- | --- |
 | `src/data/site.ts` | Nom, métier, e-mail, Instagram, LinkedIn, vidéo/photos de l'accueil, portrait, note d'intention |
-| `src/data/projets.ts` | Les projets (page Work, et les 3 premiers sur l'accueil) |
-| `src/data/parcours.ts` | Les étapes du tracé de la page About |
-| `src/data/services.ts` | Les prestations de la page Services |
+| `src/data/projets.ts` | Les projets (section Work) |
+| `src/data/parcours.ts` | Les étapes du tracé de la section About |
+| `src/data/services.ts` | Les services : cartes, prestations, texte sur mesure |
 
 Les images vont dans `public/images/`, les vidéos dans `public/videos/`.
 Dans les fichiers de données, on les écrit `/images/nom.webp` ou `/videos/nom.mp4`.

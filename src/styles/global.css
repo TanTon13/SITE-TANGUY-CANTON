@@ -14,7 +14,7 @@
   --text: 'Montserrat', system-ui, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 64px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 var(--text); overflow-x: clip; }
 /* Fond : lignes de niveau de carte, très légères (motif généré par scripts/topo.mjs) */
@@ -44,9 +44,18 @@ p { margin: 0 0 1em; }
 }
 /* Bouton en contour : au survol, léger voile blanc */
 .btn:hover { background: rgba(247, 247, 245, .1); }
+/* Bouton principal : plein, réservé à l'action la plus importante */
+.btn.plein { background: #F7F7F5; color: #0B141A; }
+.btn.plein:hover { background: var(--sand); border-color: var(--sand); }
 .cta { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
 .btn[disabled] { opacity: .6; cursor: wait; }
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; }
+
+/* Apparition au défilement : ajouter data-app sur un élément (script dans Base.astro).
+   --n décale les éléments d'un même groupe. Sans JavaScript, tout reste visible. */
+.js [data-app] { opacity: 0; transform: translateY(24px); }
+.js [data-app].vu { opacity: 1; transform: none; transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--n, 0) * 130ms); }
+@media (prefers-reduced-motion: reduce) { .js [data-app], .js [data-app].vu { opacity: 1; transform: none; transition: none; } }
 
 /* ── Téléphone : tout un peu plus petit et plus fin ── */
 @media (max-width: 640px) {

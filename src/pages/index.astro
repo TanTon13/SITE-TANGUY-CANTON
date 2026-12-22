@@ -1,12 +1,28 @@
 ---
 import Base from '../layouts/Base.astro';
 import Projets from '../components/Projets.astro';
+import Services from '../components/Services.astro';
+import Parcours from '../components/Parcours.astro';
+import Contact from '../components/Contact.astro';
 import { site } from '../data/site';
-import { projetsAccueil } from '../data/projets';
+import { projets } from '../data/projets';
 import { clients } from '../data/clients';
+// Fiche d'identité pour Google
+const donnees = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.nom,
+  description: site.description,
+  url: new URL('/', Astro.site).href,
+  image: new URL(site.portrait, Astro.site).href,
+  email: site.email,
+  telephone: site.telephone,
+  address: { '@type': 'PostalAddress', addressLocality: site.ville, addressCountry: 'FR' },
+  sameAs: [site.instagram, site.linkedin],
+};
 ---
-<Base>
-  <section class="hero">
+<Base donnees={donnees}>
+  <section class="hero" id="accueil">
     {site.videoAccueil
       ? <video class="bg" autoplay muted loop playsinline preload="auto" poster={site.posterAccueil || site.photosAccueil[0]} aria-hidden="true">
           {site.videoAccueilMobile && <source src={site.videoAccueilMobile} type="video/mp4" media="(max-width: 900px)" />}
@@ -15,31 +31,32 @@ import { clients } from '../data/clients';
       : site.photosAccueil.map((src, i) => <div class="sl" style={`background-image:url(${src});animation-delay:${i * 6 - 1.5}s`}></div>)}
     <div class="fondu"></div>
     <div class="in">
-      <h1 set:html={site.titreAccueil} />
-      <p>{site.metier}</p>
+      <h1><span class="nom" set:html={site.titreAccueil} /> <span class="metier">{site.metier}</span></h1>
+      <p class="pour">Films et photos de sport pour les événements, les marques et les athlètes.</p>
+      <div class="cta">
+        <a class="btn plein" href="#contact">Parlons de votre projet</a>
+        <a class="btn" href="#work">Voir mes projets</a>
+      </div>
     </div>
-    <a class="fleche" href="#projets" aria-label="Voir mes derniers projets">
+    <a class="fleche" href="#services" aria-label="Voir ce que je propose">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg>
     </a>
   </section>
 
-  <section class="band" id="projets">
-    <div class="wrap">
-      <h2>Derniers <strong>projets</strong></h2>
-      <Projets projets={projetsAccueil} variante="cartes" />
-      <p class="tous"><a href="/work">Voir tous les projets →</a></p>
+  <Services />
+
+  <section id="work">
+    <div class="band titre-work">
+      <h2 class="wrap" data-app>Mes <strong>projets</strong></h2>
     </div>
+    <Projets projets={projets} />
+    <div class="cta apres-work" data-app><a class="btn plein" href="#contact">Un projet similaire ? Parlons-en</a></div>
   </section>
 
-  <section class="band moi">
-    <div class="wrap split">
-      <div class="ph"><img src={site.portrait} alt={`Portrait de ${site.nom}`} loading="lazy" /></div>
-      <div class="note">{site.noteIntention.map((t) => <p>{t}</p>)}</div>
-    </div>
-  </section>
+  <Parcours />
 
   <section class="band confiance">
-    <div class="wrap">
+    <div class="wrap" data-app>
       <h2>Ils m’ont fait <strong>confiance</strong></h2>
       <ul class="logos">
         {clients.map((c) => (
@@ -48,6 +65,8 @@ import { clients } from '../data/clients';
       </ul>
     </div>
   </section>
+
+  <Contact />
 </Base>
 
 <script>
@@ -67,30 +86,32 @@ import { clients } from '../data/clients';
   .fondu { position: absolute; left: 0; right: 0; bottom: 0; height: 38%; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg) 70%, transparent) 55%, var(--bg)); pointer-events: none; }
   .in { position: relative; padding: 0 16px; }
   h1 { font-size: clamp(34px, 5.2vw, 76px); font-weight: 800; text-transform: uppercase; letter-spacing: -0.06em; word-spacing: .22em; }
-  .in p { margin: 12px 0 0; font: italic 500 clamp(15px, 1.5vw, 20px) var(--title); opacity: .92; }
+  h1 span { display: block; }
+  .metier { margin-top: 12px; font: italic 500 clamp(15px, 1.5vw, 20px) var(--title); text-transform: none; letter-spacing: 0; word-spacing: 0; opacity: .92; }
+  .pour { margin: 22px auto 28px; max-width: 44ch; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.55; text-wrap: balance; }
+  /* Ouverture : nom, métier, phrase puis boutons apparaissent l'un après l'autre */
+  .nom, .metier, .pour, .in .cta { animation: monte .9s cubic-bezier(.2, .7, .2, 1) both; }
+  .metier { animation-delay: .15s; }
+  .pour { animation-delay: .3s; }
+  .in .cta { animation-delay: .45s; }
+  @keyframes monte { from { opacity: 0; transform: translateY(20px); } }
+  @media (prefers-reduced-motion: reduce) { .nom, .metier, .pour, .in .cta { animation: none; } }
   .fleche { position: absolute; left: 50%; bottom: 28px; width: 52px; height: 52px; margin-left: -26px; display: grid; place-items: center; color: #F7F7F5; animation: rebond 2.2s ease-in-out infinite; }
   .fleche svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .fleche:hover { color: var(--slate); }
   @keyframes rebond { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
   @media (prefers-reduced-motion: reduce) { .fleche { animation: none; } }
-  .tous { margin-top: 36px; text-align: center; }
-  .tous a { text-decoration: none; font: 500 16px var(--title); transition: color .2s; }
-  .tous a:hover { color: var(--slate); }
-  .moi { padding-top: 0; }
-  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 96px); align-items: center; }
-  .split .ph { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; background: var(--sand); }
-  .split img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-  .note p { font-size: clamp(16px, 1.4vw, 19px); max-width: 56ch; margin-bottom: 2em; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
-  .note p:last-child { margin-bottom: 0; }
-  @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
+  .titre-work { padding-top: 0; padding-bottom: clamp(24px, 3vw, 44px); }
+  #work :global(.mosaique) { padding-bottom: 0; }
+  .apres-work { padding: clamp(36px, 4vw, 60px) var(--pad) clamp(48px, 6vw, 90px); }
   .confiance { padding-top: 0; text-align: center; }
   @media (max-width: 640px) {
     h1 { font-size: 30px; }
-    .in p { font-size: 13px; }
+    .metier { font-size: 13.5px; margin-top: 8px; }
+    .pour { font-size: 14.5px; margin: 14px auto 20px; }
+    .in .cta { gap: 10px; }
     .fleche { bottom: 16px; }
     .fleche svg { width: 26px; height: 26px; }
-    .note p { font-size: 14.5px; margin-bottom: 1.4em; }
-    .split .ph { aspect-ratio: 1 / 1; }
     .logos { gap: 18px 28px; margin-top: 28px; }
     .logos span { font-size: 13px; }
     .confiance h2 { font-size: 20px; }
