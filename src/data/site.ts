@@ -19,9 +19,9 @@ export const site = {
   // videoAccueilMobile : version plus légère chargée sur les petits écrans.
   // posterAccueil : image affichée pendant le chargement de la vidéo.
   // Laisse videoAccueil à '' pour afficher le diaporama de photos ci-dessous.
-  videoAccueil: '/videos/fond-accueil-v5-1080.mp4',
-  videoAccueilMobile: '/videos/fond-accueil-v5-720.mp4',
-  posterAccueil: '/videos/fond-accueil-v5-poster.jpg',
+  videoAccueil: '/videos/fond-accueil-v6-1080.mp4',
+  videoAccueilMobile: '/videos/fond-accueil-v6-720.mp4',
+  posterAccueil: '/videos/fond-accueil-v6-poster.jpg',
   photosAccueil: [
     '/images/projets/tour-de-france/25.jpg',
     '/images/projets/coupe-du-monde-vtt-les-gets/19.jpg',
