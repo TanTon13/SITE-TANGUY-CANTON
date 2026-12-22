@@ -60,7 +60,7 @@ const place = (i: number) => {
             <img class:list={['lay', { on: i === 0 }]} src={src} alt="" loading="lazy" decoding="async" />
           ))}
           {p.type === 'video' && p.video && (
-            <video class="lay vid" src={p.debutSurvol ? `${p.video}#t=${p.debutSurvol}` : p.video} muted loop playsinline preload="none" aria-hidden="true"></video>
+            <video class="lay vid" src={p.debutSurvol ? `${p.video}#t=${p.debutSurvol}` : p.video} data-debut={p.debutSurvol ?? 0} muted loop playsinline preload="none" aria-hidden="true"></video>
           )}
           {variante === 'mosaique' && (
             <div class="cap">
@@ -201,6 +201,8 @@ const place = (i: number) => {
     const start = () => {
       if (timer || el.classList.contains('playing')) return;
       if (video) {
+        // Chaque survol repart du début de l'aperçu (ou de debutSurvol), au lieu de reprendre où il s'était arrêté
+        if (video.readyState > 0) video.currentTime = Number(video.dataset.debut || 0);
         video.play().then(() => el.classList.add('playing')).catch(() => {});
       } else if (el.classList.contains('photo') && photos.length > 1 && !reduit) {
         const next = () => { photos[i].classList.remove('on'); i = (i + 1) % photos.length; photos[i].classList.add('on'); };
